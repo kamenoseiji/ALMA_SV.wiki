@@ -5,7 +5,7 @@ Solve for antenna-based D-term spectra, for XY phase, and for Stokes parameters 
 * Scans for polarization calibrators with full-polarization products. Stokes parameters of the calibrators must be a priori known via [Grid Monitoring](http://www.alma.cl/~skameno/AMAPOLA/).
 * [R statistical language](https://cran.r-project.org) version 3.5.4 or later
 * Bandpass table (via checkBP) and Tsys table (via checkPolCalScans) must be generated in advance.
-* The script processes a single MS file. Concatenate, in advance, multiple MSs for a polarization session.
+* The script processes a single MS file. Concatenate, in advance, multiple MSs for a polarization session. See [BBsplit](https://github.com/kamenoseiji/ALMA_SV/wiki/BBsplit) page.
 
 # Usage
 Prepare a running script (e.g. solveDtermExec.py) that describes for example:
