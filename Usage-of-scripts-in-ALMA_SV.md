@@ -17,4 +17,4 @@
 * [checkGain]
 * [checkTsys]
 * [checkPol]
-* [solveDterm]
+* [solveDterm](https://github.com/kamenoseiji/ALMA_SV/wiki/solveDterm)
