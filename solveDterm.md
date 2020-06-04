@@ -10,22 +10,21 @@ Solve for antenna-based D-term spectra, for XY phase, and for Stokes parameters 
 # Usage
 Prepare a running script (e.g. solveDtermExec.py) that describes for example:
 
-> BBList = ['BB1','BB2','BB3','BB4']
-> SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
-> R_DIR = '/usr/bin/'
-> wd = './'
-> antFlag = []
-> spwList = [0]
-> bunchNum = 1
-> scanList = [3,9,29, 37, 51, 66, 70, 91, 99]
-> BPscan = 3
-> refantName = 'DA61'
-> for BB in BBList:
->     prefix = BB
->     BPprefix = BB
->     XYprefix = BB
->     execfile(SCR_DIR + 'solveDterm.py')
-> #
+    BBList = ['BB1','BB2','BB3','BB4']
+    SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
+    R_DIR = '/usr/bin/'
+    wd = './'
+    antFlag = []
+    spwList = [0]
+    scanList = [3,9,29, 37, 51, 66, 70, 91, 99]
+    BPscan = 3
+    refantName = 'DA61'
+    for BB in BBList:
+        prefix = BB
+        BPprefix = BB
+        XYprefix = BB
+        execfile(SCR_DIR + 'solveDterm.py')
+    #
 
 
 then, run with a command:
