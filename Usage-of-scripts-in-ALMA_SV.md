@@ -12,9 +12,9 @@
 * Or, you can directly run the script with a '-c' option (e.g. "casa -c checkBPexec.py").
 
 # Command list
-* [checkBP](https://github.com/kamenoseiji/ALMA_SV/wiki/checkBP) : generate antenna-based bandpass
+* [checkBP](https://github.com/kamenoseiji/ALMA_SV/wiki/checkBP.py) : generate antenna-based bandpass
 * [checkXspec](https://github.com/kamenoseiji/ALMA_SV/wiki/checkXspec) : generate baseline-based cross power spectra
-* [checkGain]
+* [checkGain](https://github.com/kamenoseiji/ALMA_SV/wiki/checkGain.py)
 * [checkTsys]
-* [checkPol]
-* [solveDterm](https://github.com/kamenoseiji/ALMA_SV/wiki/solveDterm)
+* [checkPol](https://github.com/kamenoseiji/ALMA_SV/wiki/checkPol.py)
+* [solveDterm](https://github.com/kamenoseiji/ALMA_SV/wiki/solveDterm.py)
