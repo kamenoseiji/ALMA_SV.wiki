@@ -21,7 +21,7 @@ then, run with a command:
     casa -c checkPol.py
 
 # Outputs
-## List of scans with azimuth, elevation, parallactic angle (PA), PA range, XY cross correlation, and qualities for bandpass calibration and equalization as
+List of scans with azimuth, elevation, parallactic angle (PA), PA range, XY cross correlation, and qualities for bandpass calibration and equalization as
 
     Scan08 : J0006-0623 AZ= -56.9 EL=62.0 PA= 299.1 dPA= 0.02 pRes= 0.20 BPquality=180.3676 EQquality=    19
     Scan10 :     Uranus AZ=  -5.1 EL=58.0 PA= 345.3 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
