@@ -48,43 +48,107 @@ The script [BBsplit.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af
     #
 
 
+After concatenation, listobs files are also generated.
+[BB1.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB1.listobs)
+[BB2.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB2.listobs)
+[BB3.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB3.listobs)
+[BB4.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB4.listobs)
+
 ## 2. checkPolCalScans
+This is a screening process to check scans for polarization calibration. The running script [checkPol.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/checkPol.py) is below.
 
-
-
-
-* Scans for polarization calibrators with full-polarization products. Stokes parameters of the calibrators must be a priori known via [Grid Monitoring](http://www.alma.cl/~skameno/AMAPOLA/).
-* [R statistical language](https://cran.r-project.org) version 3.5.4 or later
-* Bandpass table (via checkBP) and Tsys table (via checkPolCalScans) must be generated in advance.
-* The script processes a single MS file. Concatenate, in advance, multiple MSs for a polarization session. See [BBsplit](https://github.com/kamenoseiji/ALMA_SV/wiki/BBsplit) page.
-
-# Usage
-Prepare a running script (e.g. solveDtermExec.py) that describes for example:
-
-    BBList = ['BB1','BB2','BB3','BB4']
-    SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
+    SCR_DIR = '/users/skameno/ALMA_SV/'
     R_DIR = '/usr/bin/'
     wd = './'
-    antFlag = []
-    spwList = [0]
-    scanList = [3,9,29, 37, 51, 66, 70, 91, 99]
-    BPscan = 3
-    refantName = 'DA61'
-    for BB in BBList:
-        prefix = BB
-        BPprefix = BB
-        XYprefix = BB
-        execfile(SCR_DIR + 'solveDterm.py')
-    #
+    PLOTTAU = False
+    PLOTTSYS = False
+    QUMODEL = True
+    if 'spwNames' in locals(): del(spwNames)
+    prefix = 'BB1'; execfile(SCR_DIR + 'checkPolCalScans.py')
+    prefix = 'BB2'; execfile(SCR_DIR + 'checkPolCalScans.py')
+    prefix = 'BB3'; execfile(SCR_DIR + 'checkPolCalScans.py')
+    prefix = 'BB4'; execfile(SCR_DIR + 'checkPolCalScans.py')
+
+The script shows messages BPquality that is proportional to the XY cross-polarization product given by U cos2ψ - Q sin2ψ.
+
+    ---Checking spectral windows with atmCal for BB1
+      RB_03: atmSPW=[0] bpSPW=[0]
+    ---Checking source list
+    Scan03 : J1256-0547 AZ=  61.2 EL=58.6 PA=  44.1 dPA= 0.09 pRes=-0.53 BPquality=92.8052 EQquality=    30
+    Scan05 : J1229+0203 AZ=  39.8 EL=58.6 PA=  26.1 dPA= 0.44 pRes=-0.18 BPquality=34.6675 EQquality=   135
+    Scan07 : J1256-0547 AZ=  58.6 EL=60.3 PA=  42.2 dPA= 0.10 pRes=-0.41 BPquality=74.6951 EQquality=    32
+    Scan09 : J1242+0941 AZ=  34.8 EL=51.3 PA=  22.2 dPA= 0.04 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan12 : J1242+0941 AZ=  32.1 EL=52.4 PA=  19.7 dPA= 0.04 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan14 : J1242+0941 AZ=  29.4 EL=53.2 PA=  17.2 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan17 : J1242+0941 AZ=  26.3 EL=54.1 PA=  14.5 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan19 : J1242+0941 AZ=  23.4 EL=54.8 PA=  11.8 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan22 : J1242+0941 AZ=  21.8 EL=55.2 PA=  10.3 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan24 : J1256-0547 AZ=  43.1 EL=67.4 PA=  29.2 dPA= 0.22 pRes= 0.39 BPquality=80.0203 EQquality=    43
+    Scan26 : J1242+0941 AZ=  19.7 EL=55.6 PA=   8.3 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan28 : J1256-0547 AZ=  40.3 EL=68.2 PA=  26.7 dPA= 0.25 pRes= 0.54 BPquality=112.4308 EQquality=    45
+    Scan30 : J1242+0941 AZ=  17.1 EL=56.1 PA=   5.9 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan33 : J1242+0941 AZ=  13.7 EL=56.5 PA=   2.7 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan35 : J1242+0941 AZ=  10.3 EL=56.9 PA=  -0.3 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan38 : J1242+0941 AZ=   6.8 EL=57.2 PA=  -3.7 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan40 : J1242+0941 AZ=   4.9 EL=57.3 PA=  -5.4 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan42 : J1256-0547 AZ=  18.4 EL=72.0 PA=   6.9 dPA= 0.41 pRes= 1.50 BPquality=331.5005 EQquality=    89
+    Scan45 : J1242+0941 AZ=   0.0 EL=57.4 PA=  -9.9 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan47 : J1242+0941 AZ=  -0.9 EL=57.4 PA= 349.2 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan49 : J1256-0547 AZ=   8.1 EL=72.7 PA=  -2.5 dPA= 0.45 pRes= 1.74 BPquality=386.5912 EQquality=   203
+    Use J1256-0547 [Scan49 EL=72.7 deg] 2017/07/13/21:50:36 as Bandpass Calibrator
+    Use J1256-0547 [Scan49 EL=72.7 deg] 2017/07/13/21:50:36 as Gain Equalizer
+
+Then, we get Scan 49 is the best scan for bandpass calibration. The script also generates Tsys and Trx table. The log file records Trx values for all atmCal scans. Looking the log file, we get to know that DV22 should be flagged out because of unbalanced Trx between X- and Y-polarizations.
+
+[BB1-RB_03-Tsys.log](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB1-RB_03-Tsys.log)
+
+## 3. checkGain
+This process generates antenna-based gain table. The running script [checkGain.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/checkGain.py) is below.
+
+    SCR_DIR = '/users/skameno/ALMA_SV/'
+    R_DIR = '/usr/bin/'
+    wd = './'
+    polName = ['XX','XY','YX','YY']
+    PLOTFMT = 'pdf'
+    antFlag = ['DV22']
+    scanList = [3,7,24,28,42,49]
+    prefix = 'BB1'
+    spw = 0
+    execfile(SCR_DIR + 'checkGain.py')
+    antFile = prefix + '.Ant.npy'
+    timeFile = prefix + '-SPW' + `spw` + '.TS.npy'
+    GainFile = prefix + '-SPW' + `spw` + '.GA.npy'
+    PolList = ['Pol X', 'Pol Y']
+    execfile(SCR_DIR + 'plotGain.py')
+
+The scanList parameter describes polarization calibration scans to check. The script generates a PDF that plots antenna-based complex gain solutions (amplitude and phase). If you find any particular antenna that shows unbalanced amplitude between two polarizations, very low amplitude compared with other antennas, large phase variation, etc., flag it for later processes.
+
+[GA_BB1-SPW0.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/GA_BB1-SPW0.GA.npy.pdf)
+
+## 4. checkBP
+This process generates antenna-based bandpass table. The script automatically select the best reference antenna that locates near the array center. While X-polarization phase of the reference antenna is fixed to 0, that of Y-polarization is given by XY cross correlation. However, the Y-polarization phase involves 180º ambiguity. This will be resolved in the next step.
+
+The running script [checkBPexec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/checkBPexec.py) is below.
+
+    SCR_DIR = '/users/skameno/ALMA_SV/'
+    wd = './'
+    DELAYCAL = False
+    BPPLOT   = True
+    antFlag = ['DV22']
+    PLOTFMT  = 'pdf'
+    polName = ['XX', 'XY', 'YX', 'YY']
+    #---- DelayCal Scan
+    spwList  = [0]
+    BPscan = 49
+    prefix = 'BB1'; execfile(SCR_DIR + 'checkBP.py')
+    prefix = 'BB2'; execfile(SCR_DIR + 'checkBP.py')
+    prefix = 'BB3'; execfile(SCR_DIR + 'checkBP.py')
+    prefix = 'BB4'; execfile(SCR_DIR + 'checkBP.py')
 
 
-then, run with a command:
+Then, check PDF files to see antenna-based bandpass table.
 
-    casa -c solveDtermExec.py
-
-# Outputs
-- PDF file for cross correlation plot (e.g. [BB1-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA61QUXY.pdf) )
-- PDF file for XY cross-polarization products vs. U cos2ψ - Q sin2ψ plot (e.g. [XY_BB1-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA61-SPW0.pdf) )
-- PDF file for D-term spectra (e.g. [D_BB1-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB1-REFDA61-Dspec.pdf) )
-- PDF file for full-Stokes spectra (e.g. [SP_BB1-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA61-J1256-0547-SPW0.pdf) )
-- npy
+[BP_BB1_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB1_REFDA61_Scan49.pdf)
+[BP_BB2_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB2_REFDA61_Scan49.pdf)
+[BP_BB3_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB3_REFDA61_Scan49.pdf)
+[BP_BB4_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB4_REFDA61_Scan49.pdf)
