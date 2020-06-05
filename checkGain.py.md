@@ -24,5 +24,5 @@ then, run with a command:
     casa -c checkGainExec.py
 
 # Outputs
-* PDF
+* PDF (e.g. [GA_BB1-SPW0.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/GA_BB1-SPW0.GA.npy.pdf) )
 * npy (Gain table)
