@@ -14,7 +14,7 @@
 # Command list
 * [checkBP](https://github.com/kamenoseiji/ALMA_SV/wiki/checkBP.py) : generate antenna-based bandpass
 * [checkXspec](https://github.com/kamenoseiji/ALMA_SV/wiki/checkXspec) : generate baseline-based cross power spectra
-* [checkGain](https://github.com/kamenoseiji/ALMA_SV/wiki/checkGain.py)
+* [checkGain](https://github.com/kamenoseiji/ALMA_SV/wiki/checkGain.py) : generate antenna-based gain solutions
 * [checkTsys]
-* [checkPol](https://github.com/kamenoseiji/ALMA_SV/wiki/checkPol.py)
-* [solveDterm](https://github.com/kamenoseiji/ALMA_SV/wiki/solveDterm.py)
+* [checkPol](https://github.com/kamenoseiji/ALMA_SV/wiki/checkPol.py) : browse polarization calibration scans and select the best scans for bandpass and equalization
+* [solveDterm](https://github.com/kamenoseiji/ALMA_SV/wiki/solveDterm.py) : determine Stokes parameters of the polarization calibrator and generate D-term spectra
