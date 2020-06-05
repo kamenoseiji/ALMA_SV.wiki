@@ -152,3 +152,53 @@ Then, check PDF files to see antenna-based bandpass table.
 [BP_BB2_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB2_REFDA61_Scan49.pdf)
 [BP_BB3_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB3_REFDA61_Scan49.pdf)
 [BP_BB4_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB4_REFDA61_Scan49.pdf)
+
+## 5. solveDterm
+This process solves for antenna-based D-term spectra, XY phase, and Stokes parameters of calibrators.
+
+The running script [solveDtermExec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/solveDtermExec.py) is below.
+
+    BBList = ['BB1','BB2','BB3','BB4']
+    SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
+    R_DIR = '/usr/bin/'
+    wd = './'
+    antFlag = ['DV22']
+    spwList = [0]
+    bunchNum = 1
+    scanList = [3,7,24,28,42,49]
+    BPscan = 49
+    refantName = 'DA61'
+    for BB in BBList:
+        prefix = BB
+        BPprefix = BB
+        XYprefix = BB
+        execfile(SCR_DIR + 'solveDterm.py')
+    #
+
+The process generates PDF files of D-term solutions, cross-correlation plots, XY-response plots, and Stokes spectra. 
+
+### D-term 
+[D_BB1-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB1-REFDA61-Dspec.pdf)
+[D_BB2-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB2-REFDA61-Dspec.pdf)
+[D_BB3-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB3-REFDA61-Dspec.pdf)
+[D_BB4-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB4-REFDA61-Dspec.pdf)
+
+### cross correlation as a function of parallactic angle 
+[BB1-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA61QUXY.pdf)
+[BB2-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB2-SPW0-DA61QUXY.pdf)
+[BB3-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB3-SPW0-DA61QUXY.pdf)
+[BB4-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB4-SPW0-DA61QUXY.pdf)
+
+### XY responses 
+[XY_BB1-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA61-SPW0.pdf)
+[XY_BB2-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB2-REFDA61-SPW0.pdf)
+[XY_BB3-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB3-REFDA61-SPW0.pdf)
+[XY_BB4-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB4-REFDA61-SPW0.pdf)
+
+### Stokes spectra
+[SP_BB1-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA61-J1256-0547-SPW0.pdf)
+[SP_BB2-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB2-REFDA61-J1256-0547-SPW0.pdf)
+[SP_BB3-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB3-REFDA61-J1256-0547-SPW0.pdf)
+[SP_BB4-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB4-REFDA61-J1256-0547-SPW0.pdf)
+
+Stokes parameters are also stored in a dictionary file [Stokes.SPW0.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/Stokes.SPW0.dic).
