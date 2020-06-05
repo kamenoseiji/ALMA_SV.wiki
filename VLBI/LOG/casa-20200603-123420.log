@@ -1,0 +1,38 @@
+
+2020-06-03 12:34:22	INFO	::casa	
+2020-06-03 12:34:22	INFO	::casa	Checking telemetry submission interval
+2020-06-03 12:34:22	INFO	::casa	Telemetry submit interval not reached. Not submitting data.
+2020-06-03 12:34:22	INFO	::casa	Next telemetry data submission in: 6 days, 1:13:38.225106
+2020-06-03 12:34:22	INFO	::casa	CASA Version PIPELINE 5.6.1-8  
+2020-06-03 12:34:27	INFO	importasdm::::	
+2020-06-03 12:34:27	INFO	importasdm::::+	##########################################
+2020-06-03 12:34:27	INFO	importasdm::::+	##### Begin Task: importasdm         #####
+2020-06-03 12:34:27	INFO	importasdm::::	importasdm(asdm="uid___A002_Xbec3cb_X1f4e",vis="",createmms=False,separationaxis="auto",numsubms="auto",
+2020-06-03 12:34:27	INFO	importasdm::::+	        corr_mode="all",srt="all",time_sampling="all",ocorr_mode="ca",compression=False,
+2020-06-03 12:34:27	INFO	importasdm::::+	        lazy=False,asis="",wvr_corrected_data="no",scans="",ignore_time=False,
+2020-06-03 12:34:27	INFO	importasdm::::+	        process_syspower=True,process_caldevice=True,process_pointing=True,process_flags=True,tbuff=0.0,
+2020-06-03 12:34:27	INFO	importasdm::::+	        applyflags=False,savecmds=False,outfile="",flagbackup=True,verbose=False,
+2020-06-03 12:34:27	INFO	importasdm::::+	        overwrite=False,showversion=False,useversion="v3",bdfflags=False,with_pointing_correction=False,
+2020-06-03 12:34:27	INFO	importasdm::::+	        remove_ref_undef=False,convert_ephem2geo=True,polyephem_tabtimestep=0.0)
+2020-06-03 12:34:27	INFO	importasdm::::	Running asdm2MS standalone invoked as:
+2020-06-03 12:34:27	INFO	importasdm::::	asdm2MS --icm "all" --isrt "all" --its "all" --ocm "ca" --wvr-corrected-data "no" --asis "" --logfile "/mnt/eoc/data/skameno/VLBIPOL/2016.1.01290.V/casa-20200603-123420.log" uid___A002_Xbec3cb_X1f4e uid___A002_Xbec3cb_X1f4e.ms
+2020-06-03 12:38:25	INFO	importasdm::::	No ephemerides attached.
+2020-06-03 12:38:25	INFO	AgentFlagger::open	Table type is Measurement Set
+2020-06-03 12:38:25	INFO	FlagVersion::saveFlagVersion	Creating new backup flag file called Original
+2020-06-03 12:38:50	INFO	importasdm::::	Found Flag.xml in SDM
+2020-06-03 12:38:50	INFO	importasdm::::	Found Antenna.xml in SDM
+2020-06-03 12:38:50	INFO	importasdm::::	Found SpectralWindow.xml in SDM
+2020-06-03 12:38:50	INFO	importasdm::::	Found 39 rows in Antenna.xml
+2020-06-03 12:38:50	INFO	importasdm::::	Found 64 rows in SpectralWindow.xml
+2020-06-03 12:38:50	INFO	importasdm::::	Will construct spw flags using names
+2020-06-03 12:38:50	INFO	importasdm::::	Will construct polarization flags using polarizationType
+2020-06-03 12:38:51	INFO	importasdm::::	Found numAntenna=1 must be a new style SDM
+2020-06-03 12:38:51	INFO	importasdm::::	Found numSpectralWindow=48 must be a new style SDM
+2020-06-03 12:38:54	INFO	importasdm::::	Found 9513 flags in Flag.xml
+2020-06-03 12:38:54	INFO	importasdm::::	Will not apply flags to uid___A002_Xbec3cb_X1f4e.ms (apply_flags=False), use flagcmd to apply
+2020-06-03 12:38:54	INFO	importasdm::::	There are 0 rows already in FLAG_CMD
+2020-06-03 12:38:55	INFO	importasdm::::	Saved 9513 rows to FLAG_CMD of uid___A002_Xbec3cb_X1f4e.ms
+2020-06-03 12:38:55	INFO	importasdm::::	CASA Version 5.6.1-8  
+2020-06-03 12:38:55	INFO	importasdm::::	
+2020-06-03 12:38:55	INFO	importasdm::::	##### End Task: importasdm           #####
+2020-06-03 12:38:55	INFO	importasdm::::+	##########################################

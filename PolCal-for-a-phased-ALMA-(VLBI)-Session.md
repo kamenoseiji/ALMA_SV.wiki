@@ -5,208 +5,295 @@ For a standard ALMA polarization session, visit [another page](https://github.co
 Differences from standard ALMA polarization sessions are:
 1. ASDM contains a virtual antenna that is assigned for a phase-up signal. That virtual antenna must be flagged out in the interferometric array.
 2. Only 'CALIBRATE_APPPHASE' scans can be used because XY phase in other scans ('CALIBRATE_BANDPASS', 'CALIBRATE_PHASE', and 'CALIBRATE_POLARIZATION') is different from that in 'CALIBRATE_APPPHASE' scans.
+3. First two scans in each 'CALIBRATE_APPPHASE' scan blocks are not usable because these 'phasing' (i.e. manipulate antenna-based phase to align phase for both polarizations) requires one or two scans to converge.
+4. A VLBI Scheduling Block often describes different calibrator source name than ALMA calibrator source catalogue. It is necessary to modify such source names.
 
 # Preparation
 * Follow the Initial Setup section in the [Usage of scripts in ALMA_SV](https://github.com/kamenoseiji/ALMA_SV/wiki/Usage-of-scripts-in-ALMA_SV) page.
-* Put ASDMs on a working directory with an enough disk space, more than 5 times as wide as the total volume of ASDMs.
-
-# Overview of polarimetry
-The procedure consists of five steps.
-
-1. [BBsplit](https://github.com/kamenoseiji/ALMA_SV/wiki/BBsplit) : Import ASDM, split SPWs, and concatenate ASDMs
-2. [checkPolCalScans](https://github.com/kamenoseiji/ALMA_SV/wiki/checkPolCalScans.py) : Browse polarization scans and find the best scan for bandpass calibration. Tsys table is also generated.
-3. [checkBP](https://github.com/kamenoseiji/ALMA_SV/wiki/checkBP.py) : Generate antenna-based bandpass table.
-4. [checkGain](https://github.com/kamenoseiji/ALMA_SV/wiki/checkGain.py) : Generate antenna-based gain table.
-5. [solveDterm](https://github.com/kamenoseiji/ALMA_SV/wiki/solveDterm.py) : Solve for antenna-based D-term spectra, XY phase, and measure Stokes spectra.
+* Put ASDMs on a working directory with an enough disk space.
 
 # Step-by-step procedure
-Here is an example procedure using a public-open science ALMA archive. The project code 2016.1.00415.S consists of two ExecBlocks [uid___A002_Xc20718_X3af7](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/uid___A002_Xc20718_X3af7.listobs) and [uid___A002_Xc20718_X3d29](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/uid___A002_Xc20718_X3d29.listobs). See listobs through the link. This is a band-3 project. The 1st ExecBlock (uid___A002_Xc20718_X3af7) and the 2nd employ SPWs of [17, 19, 21, 23] and [5, 7, 9, 11] for full-polarization scans, respectively. AtmCal scans use the same SPWs for full-polarization scans. The target source and the polarization calibrator are M87 and J1256-0547 (a.k.a. 3C 279), respectively.
+Here is a unified script for polarization data reduction, i.e., checkPolCalScans.py, checkGain.py, checkBPexec.py, and solveDtermExec.py are packed into [AMAPOLA.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/AMAPOLA.py). You can execute all procedures in a single command, or separate into steps by commenting out.
 
-## 1. BBsplit
-The script [BBsplit.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/BBsplit.py) describes list of ASDMs and SPWs for each BB. It converts ASDM to MS, sprit SPWs, and concatenate two ExecBlocks into one. Then, four MS files (BB1.ms, BB2.ms, BB3.ms, and BB4.ms) for each BB will be generated.
+We use a public-open science ALMA archive. The project code is 2016.1.01290.V and here we use a single ExecBlock uid___A002_Xbec3cb_X1f4e. See [uid___A002_Xbec3cb_X1f4e.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/LOG/uid___A002_Xbec3cb_X1f4e.listobs) for detail of the ExecBlock. This is a band-6 project. The target source is NGC_1052 (J0241-0815) and calibrators are QSO B0003-066 (J0006-0623) and J0132-1654.
+SPWs of 17, 19, 21, 23 are for full-polarization and 9, 11, 13, 15 are for atmCal.
+DV03 is the virtual antenna where phase-up signal is assigned. Thus, we have to flag DV03 out.
 
-    prefixList = ['uid___A002_Xc20718_X3af7', 'uid___A002_Xc20718_X3d29']
-    for prefix in prefixList:
-        importasdm(prefix)
-        listobs(prefix+'.ms', spw='', scan='', verbose=True, listfile=prefix+'.listobs')
+    SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
+    R_DIR = '/usr/bin/'  # Path to R 
+    wd = './'        # Path to the ASDM file
+    BPPLOT   = True
+    antFlag = ['DV03']
+    PLOTFMT  = 'pdf'
+    PLOTTAU  = False
+    PLOTTSYS  = False
+    QUMODEL = True
+    prefix = 'uid___A002_Xbec3cb_X1f4e'
+    if 'spwNames' in locals(): del(spwNames)
+    #-------- Import ASDM to generate MS
+    importasdm(prefix)
+    #-------- Modify source name
+    browsetable(tablename = prefix +'.ms')  # Edit the FIELD table to modify the source names for ICRF standard (e.g. QSO B0003-066 -> J0006-0623).
+    listobs(prefix+'.ms', scan='', spw='', verbose=True, listfile=prefix+'.listobs')
+    #-------- Check Tsys and scans
+    atmSPWs = [9, 11, 13, 15]
+    execfile(SCR_DIR + 'checkPolCalScans.py')
+    #-------- Bandpass table
+    BPscan = 68
+    spwList  = [17, 19, 21, 23]
+    execfile(SCR_DIR + 'checkBP.py')
+    #-------- Check gain solutions
+    BPscan = 68
+    scanList = [3   , 4   , 6   , 7   , 8   , 9   , 10  , 11  , 12  , 13  , 14  , 15  , 16  , 17  , 19  , 20  , 21  , 22  , 23  , 24  , 25  , 26  , 27  , 28  , 29  , 30  , 31  , 32  , 33  , 34  , 35  , 36  , 37  , 38  , 39  , 40  , 41  , 42  , 43  , 44  , 45  , 46  , 47  , 48  , 49  , 50  , 51  , 52  , 53  , 54  , 55  , 56  , 57  , 58  , 59  , 60  , 61  , 62  , 63  , 64  , 66  , 67  , 68  , 69  , 70  , 71  , 72  , 73  , 74  , 75  , 76  , 77  , 79  , 80  , 81  , 82  , 83  , 84  , 85  , 86  , 87  , 88  , 89  , 90  , 91  , 92  , 93  , 94  , 95  , 96  , 97  , 98  , 99  , 100 , 101 , 103 , 104 , 105 , 106 , 107 , 108 , 109 , 110 , 111 , 112 , 113 , 114 , 115 , 116 , 117 , 118 , 119 , 120 , 121 , 122 , 123 , 124 , 125 , 126 , 127 , 128 , 129 , 130 , 131 , 132 , 133 , 134 , 135 , 136 , 137 , 138 , 139 , 140 , 141 , 142 , 143 , 144 , 145 , 146 , 147 , 148 , 150 , 151 , 152 , 153 , 154 , 155 , 156 , 157 , 158 , 159 , 160 , 161 , 163 ]
+    for spw in spwList:
+        PolList = ['Pol X', 'Pol Y']
+        execfile(SCR_DIR + 'checkGain.py')
+        antFile = prefix + '.Ant.npy'
+        timeFile = prefix + '-SPW' + `spw` + '.TS.npy'
+        GainFile = prefix + '-SPW' + `spw` + '.GA.npy'
+        execfile(SCR_DIR + 'plotGain.py')
     #
-    BB_spw = [['17','5'],['19','7'],['21','9'],['23','11']]
-    for BB_index in range(4):
-        comvis = []
-        BBSPW = BB_spw[BB_index]
-        for file_index in range(len(prefixList)):
-            prefix = prefixList[file_index]
-            split(prefix+'.ms', outputvis=prefix+'BB' + `BB_index + 1` + '.ms', spw=BBSPW[file_index], datacolumn='DATA')
-            comvis.append(prefix + 'BB' + `BB_index + 1` + '.ms')
-        #
-        concat(vis=comvis, freqtol='0.5MHz', dirtol='0.1arcsec', concatvis='BB' + `BB_index + 1` + '.ms')
-    #
-    for BB_index in range(4):
-        prefix = 'BB' + `BB_index + 1`
-        listobs(prefix+'.ms', spw='', scan='', verbose=True, listfile=prefix+'.listobs')
-    #
-    for BB_index in range(4):
-        for file_index in range(len(prefixList)):
-            prefix = prefixList[file_index]
-            os.system('rm -rf ' + prefix+'.ms')
-            os.system('rm -rf ' + prefix + 'BB' + `BB_index + 1` + '.ms')
-        #
-    #
+    #-------- D-term solutions
+    BPscan = 68
+    scanList = range(8, 18) + range(21, 41) + range(44,64) + range(68,78) + range(81, 101) + range(105,125) + range(128,148) + range(152,162)
+    refantName = 'DA59'
+    BPprefix = prefix
+    XYprefix = prefix
+    XYprefix = prefix
+    spwList = [17,19,21,23]; execfile(SCR_DIR + 'solveDterm.py')
+    os.system('mkdir NPY')
+    os.system('mkdir PDF')
+    os.system('mkdir LOG')
+    os.system('mv *.npy NPY')
+    os.system('mv *.pdf PDF')
+    os.system('mv *.log LOG')
+    os.system('mv *.dic LOG')
+    os.system('mv *.listobs LOG')
 
 
-After concatenation, listobs files are also generated.
-[BB1.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB1.listobs)
-[BB2.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB2.listobs)
-[BB3.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB3.listobs)
-[BB4.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB4.listobs)
+
+## 1. browsetable
+
+Just after importasdm is done, we have to modify the source names using browsetable. 
 
 ## 2. checkPolCalScans
-This is a screening process to check scans for polarization calibration. The running script [checkPol.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/checkPol.py) is below.
+The results of checkPolCalScans will like this, however, that are unrealistic for J0132-1654 because this source was not included in Grid Monitoring in 2016 and extrapolation from later observation caused very high polarized flux. Thus, just omit J0132-1654 scans and see J0006-0623 scans. As described earlier, only 'CALIBRATE_APPPHASE' scans are usable. Thus, omit Scans 3, 4, and 163. Also skip first two scans in each 'CALIBRATE_APPPHASE' scan blocks. Thus, the best scan for bandpass will be Scan 68.
 
-    SCR_DIR = '/users/skameno/ALMA_SV/'
-    R_DIR = '/usr/bin/'
-    wd = './'
-    PLOTTAU = False
-    PLOTTSYS = False
-    QUMODEL = True
-    if 'spwNames' in locals(): del(spwNames)
-    prefix = 'BB1'; execfile(SCR_DIR + 'checkPolCalScans.py')
-    prefix = 'BB2'; execfile(SCR_DIR + 'checkPolCalScans.py')
-    prefix = 'BB3'; execfile(SCR_DIR + 'checkPolCalScans.py')
-    prefix = 'BB4'; execfile(SCR_DIR + 'checkPolCalScans.py')
-
-The script shows messages BPquality that is proportional to the XY cross-polarization product given by U cos2ψ - Q sin2ψ.
-
-    ---Checking spectral windows with atmCal for BB1
-      RB_03: atmSPW=[0] bpSPW=[0]
+ 
+    ---Checking spectral windows with atmCal for uid___A002_Xbec3cb_X1f4e
+      RB_06: atmSPW=[9, 11, 13, 15] bpSPW=[17, 19, 21, 23]
     ---Checking source list
-    Scan03 : J1256-0547 AZ=  61.2 EL=58.6 PA=  44.1 dPA= 0.09 pRes=-0.53 BPquality=92.8052 EQquality=    30
-    Scan05 : J1229+0203 AZ=  39.8 EL=58.6 PA=  26.1 dPA= 0.44 pRes=-0.18 BPquality=34.6675 EQquality=   135
-    Scan07 : J1256-0547 AZ=  58.6 EL=60.3 PA=  42.2 dPA= 0.10 pRes=-0.41 BPquality=74.6951 EQquality=    32
-    Scan09 : J1242+0941 AZ=  34.8 EL=51.3 PA=  22.2 dPA= 0.04 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan12 : J1242+0941 AZ=  32.1 EL=52.4 PA=  19.7 dPA= 0.04 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan14 : J1242+0941 AZ=  29.4 EL=53.2 PA=  17.2 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan17 : J1242+0941 AZ=  26.3 EL=54.1 PA=  14.5 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan19 : J1242+0941 AZ=  23.4 EL=54.8 PA=  11.8 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan22 : J1242+0941 AZ=  21.8 EL=55.2 PA=  10.3 dPA= 0.05 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan24 : J1256-0547 AZ=  43.1 EL=67.4 PA=  29.2 dPA= 0.22 pRes= 0.39 BPquality=80.0203 EQquality=    43
-    Scan26 : J1242+0941 AZ=  19.7 EL=55.6 PA=   8.3 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan28 : J1256-0547 AZ=  40.3 EL=68.2 PA=  26.7 dPA= 0.25 pRes= 0.54 BPquality=112.4308 EQquality=    45
-    Scan30 : J1242+0941 AZ=  17.1 EL=56.1 PA=   5.9 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan33 : J1242+0941 AZ=  13.7 EL=56.5 PA=   2.7 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan35 : J1242+0941 AZ=  10.3 EL=56.9 PA=  -0.3 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan38 : J1242+0941 AZ=   6.8 EL=57.2 PA=  -3.7 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan40 : J1242+0941 AZ=   4.9 EL=57.3 PA=  -5.4 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan42 : J1256-0547 AZ=  18.4 EL=72.0 PA=   6.9 dPA= 0.41 pRes= 1.50 BPquality=331.5005 EQquality=    89
-    Scan45 : J1242+0941 AZ=   0.0 EL=57.4 PA=  -9.9 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan47 : J1242+0941 AZ=  -0.9 EL=57.4 PA= 349.2 dPA= 0.06 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
-    Scan49 : J1256-0547 AZ=   8.1 EL=72.7 PA=  -2.5 dPA= 0.45 pRes= 1.74 BPquality=386.5912 EQquality=   203
-    Use J1256-0547 [Scan49 EL=72.7 deg] 2017/07/13/21:50:36 as Bandpass Calibrator
-    Use J1256-0547 [Scan49 EL=72.7 deg] 2017/07/13/21:50:36 as Gain Equalizer
-
-Then, we get Scan 49 is the best scan for bandpass calibration. The script also generates Tsys and Trx table. The log file records Trx values for all atmCal scans. Looking the log file, we get to know that DV22 should be flagged out because of unbalanced Trx between X- and Y-polarizations.
-DA61 and DA65 shows unrealistic (negative) Trx in some scans. We flag out them, too.
-
-[BB1-RB_03-Tsys.log](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB1-RB_03-Tsys.log)
+    Scan03 : J0006-0623 AZ=  31.2 EL=70.7 PA=-106.3 dPA= 0.24 pRes=-0.25 BPquality=130.1894 EQquality=    24
+    Scan04 : J0243-0550 AZ=  77.4 EL=40.4 PA= -70.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan06 : J0132-1654 AZ=  83.0 EL=61.3 PA= -62.4 dPA= 0.00 pRes= 0.54 BPquality=450.1936 EQquality=     0
+    Scan07 : J0132-1654 AZ=  83.0 EL=61.3 PA= -62.4 dPA= 0.00 pRes= 0.54 BPquality=450.2286 EQquality=     0
+    Scan08 : J0132-1654 AZ=  83.0 EL=61.4 PA= -62.4 dPA= 0.00 pRes= 0.54 BPquality=450.2560 EQquality=     0
+    Scan09 : J0132-1654 AZ=  82.9 EL=61.5 PA= -62.4 dPA= 0.00 pRes= 0.54 BPquality=450.2756 EQquality=     0
+    Scan10 : J0132-1654 AZ=  82.9 EL=61.6 PA= -62.4 dPA= 0.00 pRes= 0.54 BPquality=450.2876 EQquality=     0
+    Scan11 : J0132-1654 AZ=  82.8 EL=61.6 PA= -62.5 dPA= 0.00 pRes= 0.54 BPquality=450.2917 EQquality=     0
+    Scan12 : J0132-1654 AZ=  82.8 EL=61.7 PA= -62.5 dPA= 0.00 pRes= 0.54 BPquality=450.2880 EQquality=     0
+    Scan13 : J0132-1654 AZ=  82.7 EL=61.8 PA= -62.5 dPA= 0.00 pRes= 0.54 BPquality=450.2764 EQquality=     0
+    Scan14 : J0132-1654 AZ=  82.7 EL=61.8 PA= -62.5 dPA= 0.00 pRes= 0.54 BPquality=450.2568 EQquality=     0
+    Scan15 : J0132-1654 AZ=  82.6 EL=61.9 PA= -62.5 dPA= 0.00 pRes= 0.53 BPquality=450.2291 EQquality=     0
+    Scan16 : J0132-1654 AZ=  82.6 EL=62.0 PA= -62.6 dPA= 0.00 pRes= 0.53 BPquality=450.1933 EQquality=     0
+    Scan17 : J0132-1654 AZ=  82.5 EL=62.0 PA= -62.6 dPA= 0.00 pRes= 0.53 BPquality=450.1494 EQquality=     0
+    Scan19 : J0241-0815 AZ=  78.6 EL=44.2 PA= -69.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan20 : J0241-0815 AZ=  78.6 EL=44.3 PA= -69.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan21 : J0241-0815 AZ=  78.5 EL=44.3 PA= -69.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan22 : J0241-0815 AZ=  78.5 EL=44.4 PA= -69.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan23 : J0241-0815 AZ=  78.4 EL=44.5 PA= -69.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan24 : J0241-0815 AZ=  78.4 EL=44.5 PA= -69.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan25 : J0241-0815 AZ=  78.3 EL=44.6 PA= -69.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan26 : J0241-0815 AZ=  78.3 EL=44.7 PA= -69.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan27 : J0241-0815 AZ=  78.3 EL=44.8 PA= -69.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan28 : J0241-0815 AZ=  78.2 EL=44.8 PA= -69.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan29 : J0241-0815 AZ=  78.2 EL=44.9 PA= -69.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan30 : J0241-0815 AZ=  78.1 EL=45.0 PA= -69.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan31 : J0241-0815 AZ=  78.1 EL=45.0 PA= -69.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan32 : J0241-0815 AZ=  78.0 EL=45.1 PA= -69.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan33 : J0241-0815 AZ=  78.0 EL=45.2 PA= -69.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan34 : J0241-0815 AZ=  77.9 EL=45.2 PA= -69.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan35 : J0241-0815 AZ=  77.9 EL=45.3 PA= -69.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan36 : J0241-0815 AZ=  77.9 EL=45.4 PA= -69.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan37 : J0241-0815 AZ=  77.8 EL=45.4 PA= -69.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan38 : J0241-0815 AZ=  77.8 EL=45.5 PA= -69.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan39 : J0241-0815 AZ=  77.7 EL=45.6 PA= -69.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan40 : J0241-0815 AZ=  77.7 EL=45.6 PA= -69.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan41 : J0243-0550 AZ=  74.8 EL=44.3 PA= -71.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan42 : J0241-0815 AZ=  77.1 EL=46.5 PA= -70.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan43 : J0241-0815 AZ=  77.1 EL=46.5 PA= -70.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan44 : J0241-0815 AZ=  77.0 EL=46.6 PA= -70.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan45 : J0241-0815 AZ=  77.0 EL=46.7 PA= -70.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan46 : J0241-0815 AZ=  76.9 EL=46.7 PA= -70.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan47 : J0241-0815 AZ=  76.9 EL=46.8 PA= -70.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan48 : J0241-0815 AZ=  76.9 EL=46.9 PA= -70.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan49 : J0241-0815 AZ=  76.8 EL=46.9 PA= -70.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan50 : J0241-0815 AZ=  76.8 EL=47.0 PA= -70.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan51 : J0241-0815 AZ=  76.7 EL=47.1 PA= -70.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan52 : J0241-0815 AZ=  76.7 EL=47.1 PA= -70.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan53 : J0241-0815 AZ=  76.6 EL=47.2 PA= -70.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan54 : J0241-0815 AZ=  76.6 EL=47.3 PA= -70.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan55 : J0241-0815 AZ=  76.5 EL=47.3 PA= -70.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan56 : J0241-0815 AZ=  76.5 EL=47.4 PA= -70.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan57 : J0241-0815 AZ=  76.4 EL=47.5 PA= -70.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan58 : J0241-0815 AZ=  76.4 EL=47.5 PA= -70.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan59 : J0241-0815 AZ=  76.3 EL=47.6 PA= -70.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan60 : J0241-0815 AZ=  76.3 EL=47.7 PA= -70.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan61 : J0241-0815 AZ=  76.2 EL=47.8 PA= -70.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan62 : J0241-0815 AZ=  76.2 EL=47.8 PA= -70.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan63 : J0241-0815 AZ=  76.1 EL=47.9 PA= -70.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan64 : J0243-0550 AZ=  73.2 EL=46.6 PA= -72.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan66 : J0006-0623 AZ=   4.4 EL=73.2 PA=-131.0 dPA= 0.04 pRes=-0.25 BPquality=131.8766 EQquality=    24
+    Scan67 : J0006-0623 AZ=   4.1 EL=73.2 PA=-131.2 dPA= 0.04 pRes=-0.25 BPquality=131.3390 EQquality=    23
+    Scan68 : J0006-0623 AZ=   3.8 EL=73.2 PA=-131.5 dPA= 0.04 pRes=-0.25 BPquality=130.7910 EQquality=    23
+    Scan69 : J0006-0623 AZ=   3.6 EL=73.2 PA=-131.7 dPA= 0.04 pRes=-0.25 BPquality=130.2328 EQquality=    22
+    Scan70 : J0006-0623 AZ=   3.3 EL=73.2 PA=-131.9 dPA= 0.04 pRes=-0.24 BPquality=129.6644 EQquality=    22
+    Scan71 : J0006-0623 AZ=   3.0 EL=73.2 PA=-132.2 dPA= 0.04 pRes=-0.24 BPquality=129.0858 EQquality=    22
+    Scan72 : J0006-0623 AZ=   2.8 EL=73.3 PA=-132.4 dPA= 0.04 pRes=-0.24 BPquality=128.4971 EQquality=    21
+    Scan73 : J0006-0623 AZ=   2.5 EL=73.3 PA=-132.7 dPA= 0.04 pRes=-0.24 BPquality=127.8983 EQquality=    21
+    Scan74 : J0006-0623 AZ=   2.3 EL=73.3 PA=-132.9 dPA= 0.04 pRes=-0.24 BPquality=127.2896 EQquality=    21
+    Scan75 : J0006-0623 AZ=   2.0 EL=73.3 PA=-133.1 dPA= 0.04 pRes=-0.24 BPquality=126.6709 EQquality=    20
+    Scan76 : J0006-0623 AZ=   1.7 EL=73.3 PA=-133.4 dPA= 0.04 pRes=-0.24 BPquality=126.0424 EQquality=    20
+    Scan77 : J0006-0623 AZ=   1.5 EL=73.3 PA=-133.6 dPA= 0.04 pRes=-0.24 BPquality=125.4042 EQquality=    20
+    Scan79 : J0241-0815 AZ=  74.0 EL=50.7 PA= -71.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan80 : J0241-0815 AZ=  74.0 EL=50.8 PA= -71.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan81 : J0241-0815 AZ=  73.9 EL=50.8 PA= -71.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan82 : J0241-0815 AZ=  73.9 EL=50.9 PA= -71.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan83 : J0241-0815 AZ=  73.8 EL=51.0 PA= -71.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan84 : J0241-0815 AZ=  73.8 EL=51.0 PA= -71.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan85 : J0241-0815 AZ=  73.7 EL=51.1 PA= -71.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan86 : J0241-0815 AZ=  73.7 EL=51.2 PA= -71.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan87 : J0241-0815 AZ=  73.6 EL=51.2 PA= -71.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan88 : J0241-0815 AZ=  73.5 EL=51.3 PA= -71.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan89 : J0241-0815 AZ=  73.5 EL=51.4 PA= -71.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan90 : J0241-0815 AZ=  73.4 EL=51.4 PA= -72.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan91 : J0241-0815 AZ=  73.4 EL=51.5 PA= -72.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan92 : J0241-0815 AZ=  73.3 EL=51.6 PA= -72.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan93 : J0241-0815 AZ=  73.3 EL=51.6 PA= -72.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan94 : J0241-0815 AZ=  73.2 EL=51.7 PA= -72.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan95 : J0241-0815 AZ=  73.2 EL=51.8 PA= -72.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan96 : J0241-0815 AZ=  73.1 EL=51.8 PA= -72.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan97 : J0241-0815 AZ=  73.1 EL=51.9 PA= -72.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan98 : J0241-0815 AZ=  73.0 EL=52.0 PA= -72.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan99 : J0241-0815 AZ=  72.9 EL=52.0 PA= -72.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan100 : J0241-0815 AZ=  72.9 EL=52.1 PA= -72.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan101 : J0243-0550 AZ=  69.6 EL=50.9 PA= -74.9 dPA= 0.01 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan103 : J0241-0815 AZ=  72.2 EL=52.9 PA= -72.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan104 : J0241-0815 AZ=  72.1 EL=53.0 PA= -72.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan105 : J0241-0815 AZ=  72.1 EL=53.0 PA= -72.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan106 : J0241-0815 AZ=  72.0 EL=53.1 PA= -72.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan107 : J0241-0815 AZ=  72.0 EL=53.2 PA= -72.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan108 : J0241-0815 AZ=  71.9 EL=53.2 PA= -72.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan109 : J0241-0815 AZ=  71.8 EL=53.3 PA= -72.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan110 : J0241-0815 AZ=  71.8 EL=53.4 PA= -73.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan111 : J0241-0815 AZ=  71.7 EL=53.4 PA= -73.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan112 : J0241-0815 AZ=  71.7 EL=53.5 PA= -73.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan113 : J0241-0815 AZ=  71.6 EL=53.6 PA= -73.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan114 : J0241-0815 AZ=  71.6 EL=53.6 PA= -73.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan115 : J0241-0815 AZ=  71.5 EL=53.7 PA= -73.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan116 : J0241-0815 AZ=  71.4 EL=53.8 PA= -73.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan117 : J0241-0815 AZ=  71.4 EL=53.8 PA= -73.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan118 : J0241-0815 AZ=  71.3 EL=53.9 PA= -73.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan119 : J0241-0815 AZ=  71.2 EL=54.0 PA= -73.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan120 : J0241-0815 AZ=  71.2 EL=54.0 PA= -73.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan121 : J0241-0815 AZ=  71.1 EL=54.1 PA= -73.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan122 : J0241-0815 AZ=  71.1 EL=54.2 PA= -73.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan123 : J0241-0815 AZ=  71.0 EL=54.2 PA= -73.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan124 : J0241-0815 AZ=  70.9 EL=54.3 PA= -73.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan125 : J0243-0550 AZ=  67.7 EL=52.9 PA= -76.2 dPA= 0.01 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan126 : J0241-0815 AZ=  70.2 EL=55.1 PA= -74.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan127 : J0241-0815 AZ=  70.1 EL=55.2 PA= -74.0 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan128 : J0241-0815 AZ=  70.1 EL=55.2 PA= -74.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan129 : J0241-0815 AZ=  70.0 EL=55.3 PA= -74.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan130 : J0241-0815 AZ=  69.9 EL=55.4 PA= -74.1 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan131 : J0241-0815 AZ=  69.9 EL=55.4 PA= -74.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan132 : J0241-0815 AZ=  69.8 EL=55.5 PA= -74.2 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan133 : J0241-0815 AZ=  69.7 EL=55.6 PA= -74.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan134 : J0241-0815 AZ=  69.7 EL=55.6 PA= -74.3 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan135 : J0241-0815 AZ=  69.6 EL=55.7 PA= -74.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan136 : J0241-0815 AZ=  69.5 EL=55.8 PA= -74.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan137 : J0241-0815 AZ=  69.5 EL=55.8 PA= -74.4 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan138 : J0241-0815 AZ=  69.4 EL=55.9 PA= -74.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan139 : J0241-0815 AZ=  69.3 EL=56.0 PA= -74.5 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan140 : J0241-0815 AZ=  69.3 EL=56.0 PA= -74.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan141 : J0241-0815 AZ=  69.2 EL=56.1 PA= -74.6 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan142 : J0241-0815 AZ=  69.1 EL=56.1 PA= -74.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan143 : J0241-0815 AZ=  69.1 EL=56.2 PA= -74.7 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan144 : J0241-0815 AZ=  69.0 EL=56.3 PA= -74.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan145 : J0241-0815 AZ=  68.9 EL=56.3 PA= -74.8 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan146 : J0241-0815 AZ=  68.9 EL=56.4 PA= -74.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan147 : J0241-0815 AZ=  68.8 EL=56.5 PA= -74.9 dPA= 0.00 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan148 : J0243-0550 AZ=  65.4 EL=55.0 PA= -77.7 dPA= 0.01 pRes= 0.00 BPquality=-9999.9000 EQquality=-10000
+    Scan150 : J0132-1654 AZ=  66.1 EL=76.0 PA= -73.5 dPA= 0.01 pRes= 0.07 BPquality=74.0264 EQquality=     0
+    Scan151 : J0132-1654 AZ=  66.0 EL=76.1 PA= -73.6 dPA= 0.01 pRes= 0.07 BPquality=68.6642 EQquality=     0
+    Scan152 : J0132-1654 AZ=  65.8 EL=76.1 PA= -73.7 dPA= 0.01 pRes= 0.06 BPquality=63.2371 EQquality=     0
+    Scan153 : J0132-1654 AZ=  65.7 EL=76.2 PA= -73.8 dPA= 0.01 pRes= 0.06 BPquality=57.7445 EQquality=     0
+    Scan154 : J0132-1654 AZ=  65.5 EL=76.3 PA= -73.9 dPA= 0.01 pRes= 0.05 BPquality=52.1855 EQquality=     0
+    Scan155 : J0132-1654 AZ=  65.4 EL=76.3 PA= -74.1 dPA= 0.01 pRes= 0.04 BPquality=46.5596 EQquality=     0
+    Scan156 : J0132-1654 AZ=  65.2 EL=76.4 PA= -74.2 dPA= 0.01 pRes= 0.04 BPquality=40.8658 EQquality=     0
+    Scan157 : J0132-1654 AZ=  65.1 EL=76.5 PA= -74.3 dPA= 0.01 pRes= 0.03 BPquality=35.1035 EQquality=     0
+    Scan158 : J0132-1654 AZ=  64.9 EL=76.5 PA= -74.4 dPA= 0.01 pRes= 0.03 BPquality=29.2718 EQquality=     0
+    Scan159 : J0132-1654 AZ=  64.8 EL=76.6 PA= -74.6 dPA= 0.01 pRes= 0.02 BPquality=23.3700 EQquality=     0
+    Scan160 : J0132-1654 AZ=  64.6 EL=76.6 PA= -74.7 dPA= 0.01 pRes= 0.02 BPquality=17.3973 EQquality=     0
+    Scan161 : J0132-1654 AZ=  64.5 EL=76.7 PA= -74.8 dPA= 0.01 pRes= 0.01 BPquality=11.3529 EQquality=     0
+    Scan163 : J0132-1654 AZ=  62.8 EL=77.3 PA= -76.2 dPA= 0.13 pRes=-0.05 BPquality=53.2292 EQquality=     0
+    Use J0132-1654 [Scan11 EL=61.6 deg] 2017/04/06/15:06:07 as Bandpass Calibrator
+    Use J0006-0623 [Scan3 EL=70.7 deg] 2017/04/06/14:58:08 as Gain Equalizer
 
 ## 3. checkGain
-This process generates antenna-based gain table. The running script [checkGain.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/checkGain.py) is below.
+Looking the antenna-gain phase, we can identify that antenna-based phase of polarization X and Y are different in scans 3, 4, and 163, but are aligned in 'CALIBRATE_APPPHASE' scans except first two scans of each 'CALIBRATE_APPPHASE' scan block.
 
-    SCR_DIR = '/users/skameno/ALMA_SV/'
-    R_DIR = '/usr/bin/'
-    wd = './'
-    polName = ['XX','XY','YX','YY']
-    PLOTFMT = 'pdf'
-    antFlag = ['DV22']
-    scanList = [3,7,24,28,42,49]
-    prefix = 'BB1'
-    spw = 0
-    execfile(SCR_DIR + 'checkGain.py')
-    antFile = prefix + '.Ant.npy'
-    timeFile = prefix + '-SPW' + `spw` + '.TS.npy'
-    GainFile = prefix + '-SPW' + `spw` + '.GA.npy'
-    PolList = ['Pol X', 'Pol Y']
-    execfile(SCR_DIR + 'plotGain.py')
-
-The scanList parameter describes polarization calibration scans to check. The script generates a PDF that plots antenna-based complex gain solutions (amplitude and phase). If you find any particular antenna that shows unbalanced amplitude between two polarizations, very low amplitude compared with other antennas, large phase variation, etc., flag it for later processes.
-
-[GA_BB1-SPW0.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/GA_BB1-SPW0.GA.npy.pdf)
-
-In the plot, we can identify unexpected amplitude degladation in DA65. Thus, we flag out this antenna for later processes.
+[GA_uid___A002_Xbec3cb_X1f4e-SPW17.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW17.GA.npy.pdf)
+[GA_uid___A002_Xbec3cb_X1f4e-SPW19.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW19.GA.npy.pdf)
+[GA_uid___A002_Xbec3cb_X1f4e-SPW21.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW21.GA.npy.pdf
+[GA_uid___A002_Xbec3cb_X1f4e-SPW23.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW23.GA.npy.pdf)
 
 ## 4. checkBP
-This process generates antenna-based bandpass table. The script automatically select the best reference antenna that locates near the array center. While X-polarization phase of the reference antenna is fixed to 0, that of Y-polarization is given by XY cross correlation. However, the Y-polarization phase involves 180º ambiguity. This will be resolved in the next step.
-
-The running script [checkBPexec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/checkBPexec.py) is below.
-
-    SCR_DIR = '/users/skameno/ALMA_SV/'
-    wd = './'
-    DELAYCAL = False
-    BPPLOT   = True
-    antFlag = ['DA61', 'DA65','DV22']
-    PLOTFMT  = 'pdf'
-    polName = ['XX', 'XY', 'YX', 'YY']
-    #---- DelayCal Scan
-    spwList  = [0]
-    BPscan = 49
-    prefix = 'BB1'; execfile(SCR_DIR + 'checkBP.py')
-    prefix = 'BB2'; execfile(SCR_DIR + 'checkBP.py')
-    prefix = 'BB3'; execfile(SCR_DIR + 'checkBP.py')
-    prefix = 'BB4'; execfile(SCR_DIR + 'checkBP.py')
 
 Then, check PDF files to see antenna-based bandpass table.
 
-[BP_BB1_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB1_REFDA41_Scan49.pdf)
-[BP_BB2_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB2_REFDA41_Scan49.pdf)
-[BP_BB3_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB3_REFDA41_Scan49.pdf)
-[BP_BB4_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB4_REFDA41_Scan49.pdf)
+[BP_uid___A002_Xbec3cb_X1f4e_REFDA59_Scan68.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/BP_uid___A002_Xbec3cb_X1f4e_REFDA59_Scan68.pdf)
 
 ## 5. solveDterm
-This process solves for antenna-based D-term spectra, XY phase, and Stokes parameters of calibrators.
 
-The running script [solveDtermExec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/Scripts/solveDtermExec.py) is below.
-
-    BBList = ['BB1','BB2','BB3','BB4']
-    SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
-    R_DIR = '/usr/bin/'
-    wd = './'
-    antFlag = ['DA61','DA65', 'DV22']
-    spwList = [0]
-    bunchNum = 1
-    scanList = [3,7,24,28,42,49]
-    BPscan = 49
-    refantName = 'DA41'
-    for BB in BBList:
-        prefix = BB
-        BPprefix = BB
-        XYprefix = BB
-        execfile(SCR_DIR + 'solveDterm.py')
-    #
-
-The process generates PDF files of D-term solutions, cross-correlation plots, XY-response plots, and Stokes spectra. 
+Check PDF files of D-term solutions, cross-correlation plots, XY-response plots, and Stokes spectra. 
 
 ### D-term 
-[D_BB1-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB1-REFDA41-Dspec.pdf)
-[D_BB2-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB2-REFDA41-Dspec.pdf)
-[D_BB3-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB3-REFDA41-Dspec.pdf)
-[D_BB4-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB4-REFDA41-Dspec.pdf)
+[D_uid___A002_Xbec3cb_X1f4e-REFDA59-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/D_uid___A002_Xbec3cb_X1f4e-REFDA59-Dspec.pdf)
 
 ### cross correlation as a function of parallactic angle 
-[BB1-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA41QUXY.pdf)
-[BB2-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB2-SPW0-DA41QUXY.pdf)
-[BB3-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB3-SPW0-DA41QUXY.pdf)
-[BB4-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB4-SPW0-DA41QUXY.pdf)
+[uid___A002_Xbec3cb_X1f4e-SPW17-DA59QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/uid___A002_Xbec3cb_X1f4e-SPW17-DA59QUXY.pdf)
+[uid___A002_Xbec3cb_X1f4e-SPW19-DA59QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/uid___A002_Xbec3cb_X1f4e-SPW19-DA59QUXY.pdf)
+[uid___A002_Xbec3cb_X1f4e-SPW21-DA59QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/uid___A002_Xbec3cb_X1f4e-SPW21-DA59QUXY.pdf)
+[uid___A002_Xbec3cb_X1f4e-SPW23-DA59QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/uid___A002_Xbec3cb_X1f4e-SPW23-DA59QUXY.pdf)
 
 ### XY responses 
-[XY_BB1-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA41-SPW0.pdf)
-[XY_BB2-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB2-REFDA41-SPW0.pdf)
-[XY_BB3-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB3-REFDA41-SPW0.pdf)
-[XY_BB4-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB4-REFDA41-SPW0.pdf)
+[XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW17.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW17.pdf)
+[XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW19.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW19.pdf)
+[XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW21.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW21.pdf)
+[XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW23.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/XY_uid___A002_Xbec3cb_X1f4e-REFDA59-SPW23.pdf)
 
 ### Stokes spectra
-[SP_BB1-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA41-J1256-0547-SPW0.pdf)
-[SP_BB2-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB2-REFDA41-J1256-0547-SPW0.pdf)
-[SP_BB3-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB3-REFDA41-J1256-0547-SPW0.pdf)
-[SP_BB4-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB4-REFDA41-J1256-0547-SPW0.pdf)
+* For J0006-0623
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW17.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW17.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW19.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW19.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW21.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW21.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW23.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0006-0623-SPW23.pdf)
 
-Stokes parameters are also stored in a dictionary file [Stokes.SPW0.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/Stokes.SPW0.dic).
+* For J0132-1654
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW17.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW17.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW19.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW19.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW21.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW21.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW23.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0132-1654-SPW23.pdf)
+
+* For J0241-0815
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW17.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW17.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW19.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW19.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW21.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW21.pdf)
+[SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW23.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/SP_uid___A002_Xbec3cb_X1f4e-REFDA59-J0241-0815-SPW23.pdf)
+
+Stokes parameters are also stored in a dictionary files.
+[Stokes.SPW17.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/LOG/Stokes.SPW17.dic)
+[Stokes.SPW19.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/LOG/Stokes.SPW19.dic)
+[Stokes.SPW21.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/LOG/Stokes.SPW21.dic)
+[Stokes.SPW23.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/LOG/Stokes.SPW23.dic)

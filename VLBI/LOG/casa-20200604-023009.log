@@ -1,0 +1,8 @@
+
+2020-06-04 02:30:11	INFO	::casa	
+2020-06-04 02:30:11	INFO	::casa	Checking telemetry submission interval
+2020-06-04 02:30:11	INFO	::casa	Telemetry submit interval not reached. Not submitting data.
+2020-06-04 02:30:11	INFO	::casa	Next telemetry data submission in: 5 days, 11:17:49.908199
+2020-06-04 02:30:11	INFO	::casa	CASA Version PIPELINE 5.6.1-8  
+2020-06-04 02:30:15	INFO	msmetadata_cmpt.cc::open	Performing internal consistency checks on ./uid___A002_Xbec3cb_X1f4e.ms...
+2020-06-04 02:30:17	INFO	MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...

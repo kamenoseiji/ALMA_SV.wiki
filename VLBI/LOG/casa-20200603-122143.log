@@ -1,0 +1,22 @@
+
+2020-06-03 12:21:45	INFO	::casa	
+2020-06-03 12:21:45	INFO	::casa	Checking telemetry submission interval
+2020-06-03 12:21:45	INFO	::casa	Telemetry submit interval not reached. Not submitting data.
+2020-06-03 12:21:45	INFO	::casa	Next telemetry data submission in: 6 days, 1:26:16.054748
+2020-06-03 12:21:45	INFO	::casa	CASA Version PIPELINE 5.6.1-8  
+2020-06-03 12:22:04	INFO	importasdm::::	
+2020-06-03 12:22:04	INFO	importasdm::::+	##########################################
+2020-06-03 12:22:04	INFO	importasdm::::+	##### Begin Task: importasdm         #####
+2020-06-03 12:22:04	INFO	importasdm::::	importasdm(asdm="uid___A002_Xbec3cb_X1f4e",vis="",createmms=False,separationaxis="auto",numsubms="auto",
+2020-06-03 12:22:04	INFO	importasdm::::+	        corr_mode="all",srt="all",time_sampling="all",ocorr_mode="ca",compression=False,
+2020-06-03 12:22:04	INFO	importasdm::::+	        lazy=False,asis="",wvr_corrected_data="no",scans="",ignore_time=False,
+2020-06-03 12:22:04	INFO	importasdm::::+	        process_syspower=True,process_caldevice=True,process_pointing=True,process_flags=True,tbuff=0.0,
+2020-06-03 12:22:04	INFO	importasdm::::+	        applyflags=False,savecmds=False,outfile="",flagbackup=True,verbose=False,
+2020-06-03 12:22:04	INFO	importasdm::::+	        overwrite=False,showversion=False,useversion="v3",bdfflags=False,with_pointing_correction=False,
+2020-06-03 12:22:04	INFO	importasdm::::+	        remove_ref_undef=False,convert_ephem2geo=True,polyephem_tabtimestep=0.0)
+2020-06-03 12:22:04	INFO	importasdm::::	Running asdm2MS standalone invoked as:
+2020-06-03 12:22:04	INFO	importasdm::::	asdm2MS --icm "all" --isrt "all" --its "all" --ocm "ca" --wvr-corrected-data "no" --asis "" --logfile "/mnt/eoc/data/skameno/VLBIPOL/2016.1.01290.V/casa-20200603-122143.log" uid___A002_Xbec3cb_X1f4e uid___A002_Xbec3cb_X1f4e.ms
+2020-06-03 12:22:05	INFO	::asdm2MS 	FiledesIO::read - incorrect number of bytes (1024 out of 1280) read for file /mnt/eoc/data/skameno/VLBIPOL/2016.1.01290.V/uid___A002_Xbec3cb_X1f4e.ms/SPECTRAL_WINDOW/table.f1
+2020-06-03 12:22:05	SEVERE	importasdm::::	asdm2MS terminated with exit code 256
+2020-06-03 12:22:05	INFO	importasdm::::	##### End Task: importasdm           #####
+2020-06-03 12:22:05	INFO	importasdm::::+	##########################################
