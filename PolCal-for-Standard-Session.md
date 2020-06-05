@@ -139,7 +139,6 @@ The running script [checkBPexec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/
     antFlag = ['DA65', 'DV22']
     PLOTFMT  = 'pdf'
     polName = ['XX', 'XY', 'YX', 'YY']
-    #---- DelayCal Scan
     spwList  = [0]
     BPscan = 49
     prefix = 'BB1'; execfile(SCR_DIR + 'checkBP.py')
