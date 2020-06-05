@@ -1,0 +1,392 @@
+
+2020-06-04 19:57:41	INFO	::casa	
+2020-06-04 19:57:41	INFO	::casa	Checking telemetry submission interval
+2020-06-04 19:57:41	INFO	::casa	Telemetry submit interval not reached. Not submitting data.
+2020-06-04 19:57:41	INFO	::casa	Next telemetry data submission in: 4 days, 17:50:19.465387
+2020-06-04 19:57:41	INFO	::casa	CASA Version PIPELINE 5.6.1-8  
+2020-06-04 19:57:43	INFO	importasdm::::	
+2020-06-04 19:57:43	INFO	importasdm::::+	##########################################
+2020-06-04 19:57:43	INFO	importasdm::::+	##### Begin Task: importasdm         #####
+2020-06-04 19:57:43	INFO	importasdm::::	importasdm(asdm="uid___A002_Xc20718_X3af7",vis="",createmms=False,separationaxis="auto",numsubms="auto",
+2020-06-04 19:57:43	INFO	importasdm::::+	        corr_mode="all",srt="all",time_sampling="all",ocorr_mode="ca",compression=False,
+2020-06-04 19:57:43	INFO	importasdm::::+	        lazy=False,asis="",wvr_corrected_data="no",scans="",ignore_time=False,
+2020-06-04 19:57:43	INFO	importasdm::::+	        process_syspower=True,process_caldevice=True,process_pointing=True,process_flags=True,tbuff=0.0,
+2020-06-04 19:57:43	INFO	importasdm::::+	        applyflags=False,savecmds=False,outfile="",flagbackup=True,verbose=False,
+2020-06-04 19:57:43	INFO	importasdm::::+	        overwrite=False,showversion=False,useversion="v3",bdfflags=False,with_pointing_correction=False,
+2020-06-04 19:57:43	INFO	importasdm::::+	        remove_ref_undef=False,convert_ephem2geo=True,polyephem_tabtimestep=0.0)
+2020-06-04 19:57:43	INFO	importasdm::::	Running asdm2MS standalone invoked as:
+2020-06-04 19:57:43	INFO	importasdm::::	asdm2MS --icm "all" --isrt "all" --its "all" --ocm "ca" --wvr-corrected-data "no" --asis "" --logfile "/mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/casa-20200604-195739.log" uid___A002_Xc20718_X3af7 uid___A002_Xc20718_X3af7.ms
+2020-06-04 20:08:16	INFO	importasdm::::	No ephemerides attached.
+2020-06-04 20:08:16	INFO	AgentFlagger::open	Table type is Measurement Set
+2020-06-04 20:08:16	INFO	FlagVersion::saveFlagVersion	Creating new backup flag file called Original
+2020-06-04 20:09:50	INFO	importasdm::::	Found Flag.xml in SDM
+2020-06-04 20:09:50	INFO	importasdm::::	Found Antenna.xml in SDM
+2020-06-04 20:09:50	INFO	importasdm::::	Found SpectralWindow.xml in SDM
+2020-06-04 20:09:50	INFO	importasdm::::	Found 42 rows in Antenna.xml
+2020-06-04 20:09:50	INFO	importasdm::::	Found 67 rows in SpectralWindow.xml
+2020-06-04 20:09:50	INFO	importasdm::::	Will construct spw flags using names
+2020-06-04 20:09:50	INFO	importasdm::::	Will construct polarization flags using polarizationType
+2020-06-04 20:09:51	INFO	importasdm::::	Found numAntenna=1 must be a new style SDM
+2020-06-04 20:09:51	INFO	importasdm::::	Found numSpectralWindow=55 must be a new style SDM
+2020-06-04 20:09:52	INFO	importasdm::::	Found 4954 flags in Flag.xml
+2020-06-04 20:09:52	INFO	importasdm::::	Will not apply flags to uid___A002_Xc20718_X3af7.ms (apply_flags=False), use flagcmd to apply
+2020-06-04 20:09:52	INFO	importasdm::::	There are 0 rows already in FLAG_CMD
+2020-06-04 20:09:53	INFO	importasdm::::	Saved 4954 rows to FLAG_CMD of uid___A002_Xc20718_X3af7.ms
+2020-06-04 20:09:53	INFO	importasdm::::	CASA Version 5.6.1-8  
+2020-06-04 20:09:53	INFO	importasdm::::	
+2020-06-04 20:09:53	INFO	importasdm::::	##### End Task: importasdm           #####
+2020-06-04 20:09:53	INFO	importasdm::::+	##########################################
+2020-06-04 20:09:53	INFO	listobs::::	
+2020-06-04 20:09:53	INFO	listobs::::+	##########################################
+2020-06-04 20:09:53	INFO	listobs::::+	##### Begin Task: listobs            #####
+2020-06-04 20:09:53	INFO	listobs::::	listobs(vis="uid___A002_Xc20718_X3af7.ms",selectdata=True,spw="",field="",antenna="",
+2020-06-04 20:09:53	INFO	listobs::::+	        uvrange="",timerange="",correlation="",scan="",intent="",
+2020-06-04 20:09:53	INFO	listobs::::+	        feed="",array="",observation="",verbose=True,listfile="uid___A002_Xc20718_X3af7.listobs",
+2020-06-04 20:09:53	INFO	listobs::::+	        listunfl=False,cachesize=50,overwrite=False)
+2020-06-04 20:09:55	INFO	listobs::ms::summary	Writing output to file: uid___A002_Xc20718_X3af7.listobs
+2020-06-04 20:09:55	INFO	listobs::MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...
+2020-06-04 20:10:00	INFO	listobs::::	##### End Task: listobs              #####
+2020-06-04 20:10:00	INFO	listobs::::+	##########################################
+2020-06-04 20:10:00	INFO	importasdm::::	
+2020-06-04 20:10:00	INFO	importasdm::::+	##########################################
+2020-06-04 20:10:00	INFO	importasdm::::+	##### Begin Task: importasdm         #####
+2020-06-04 20:10:00	INFO	importasdm::::	importasdm(asdm="uid___A002_Xc20718_X3d29",vis="",createmms=False,separationaxis="auto",numsubms="auto",
+2020-06-04 20:10:00	INFO	importasdm::::+	        corr_mode="all",srt="all",time_sampling="all",ocorr_mode="ca",compression=False,
+2020-06-04 20:10:00	INFO	importasdm::::+	        lazy=False,asis="",wvr_corrected_data="no",scans="",ignore_time=False,
+2020-06-04 20:10:00	INFO	importasdm::::+	        process_syspower=True,process_caldevice=True,process_pointing=True,process_flags=True,tbuff=0.0,
+2020-06-04 20:10:00	INFO	importasdm::::+	        applyflags=False,savecmds=False,outfile="",flagbackup=True,verbose=False,
+2020-06-04 20:10:00	INFO	importasdm::::+	        overwrite=False,showversion=False,useversion="v3",bdfflags=False,with_pointing_correction=False,
+2020-06-04 20:10:00	INFO	importasdm::::+	        remove_ref_undef=False,convert_ephem2geo=True,polyephem_tabtimestep=0.0)
+2020-06-04 20:10:00	INFO	importasdm::::	Running asdm2MS standalone invoked as:
+2020-06-04 20:10:00	INFO	importasdm::::	asdm2MS --icm "all" --isrt "all" --its "all" --ocm "ca" --wvr-corrected-data "no" --asis "" --logfile "/mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/casa-20200604-195739.log" uid___A002_Xc20718_X3d29 uid___A002_Xc20718_X3d29.ms
+2020-06-04 20:18:28	INFO	importasdm::::	No ephemerides attached.
+2020-06-04 20:18:28	INFO	AgentFlagger::open	Table type is Measurement Set
+2020-06-04 20:18:28	INFO	FlagVersion::saveFlagVersion	Creating new backup flag file called Original
+2020-06-04 20:19:40	INFO	importasdm::::	Found Flag.xml in SDM
+2020-06-04 20:19:40	INFO	importasdm::::	Found Antenna.xml in SDM
+2020-06-04 20:19:40	INFO	importasdm::::	Found SpectralWindow.xml in SDM
+2020-06-04 20:19:40	INFO	importasdm::::	Found 42 rows in Antenna.xml
+2020-06-04 20:19:40	INFO	importasdm::::	Found 55 rows in SpectralWindow.xml
+2020-06-04 20:19:40	INFO	importasdm::::	Will construct spw flags using names
+2020-06-04 20:19:40	INFO	importasdm::::	Will construct polarization flags using polarizationType
+2020-06-04 20:19:41	INFO	importasdm::::	Found numAntenna=1 must be a new style SDM
+2020-06-04 20:19:41	INFO	importasdm::::	Found numSpectralWindow=12 must be a new style SDM
+2020-06-04 20:19:41	INFO	importasdm::::	Found 2945 flags in Flag.xml
+2020-06-04 20:19:41	INFO	importasdm::::	Will not apply flags to uid___A002_Xc20718_X3d29.ms (apply_flags=False), use flagcmd to apply
+2020-06-04 20:19:41	INFO	importasdm::::	There are 0 rows already in FLAG_CMD
+2020-06-04 20:19:41	INFO	importasdm::::	Saved 2945 rows to FLAG_CMD of uid___A002_Xc20718_X3d29.ms
+2020-06-04 20:19:41	INFO	importasdm::::	CASA Version 5.6.1-8  
+2020-06-04 20:19:41	INFO	importasdm::::	
+2020-06-04 20:19:41	INFO	importasdm::::	##### End Task: importasdm           #####
+2020-06-04 20:19:41	INFO	importasdm::::+	##########################################
+2020-06-04 20:19:41	INFO	listobs::::	
+2020-06-04 20:19:41	INFO	listobs::::+	##########################################
+2020-06-04 20:19:41	INFO	listobs::::+	##### Begin Task: listobs            #####
+2020-06-04 20:19:41	INFO	listobs::::	listobs(vis="uid___A002_Xc20718_X3d29.ms",selectdata=True,spw="",field="",antenna="",
+2020-06-04 20:19:41	INFO	listobs::::+	        uvrange="",timerange="",correlation="",scan="",intent="",
+2020-06-04 20:19:41	INFO	listobs::::+	        feed="",array="",observation="",verbose=True,listfile="uid___A002_Xc20718_X3d29.listobs",
+2020-06-04 20:19:41	INFO	listobs::::+	        listunfl=False,cachesize=50,overwrite=False)
+2020-06-04 20:19:44	INFO	listobs::ms::summary	Writing output to file: uid___A002_Xc20718_X3d29.listobs
+2020-06-04 20:19:44	INFO	listobs::MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...
+2020-06-04 20:19:47	INFO	listobs::::	##### End Task: listobs              #####
+2020-06-04 20:19:47	INFO	listobs::::+	##########################################
+2020-06-04 20:19:47	INFO	split::::	
+2020-06-04 20:19:47	INFO	split::::+	##########################################
+2020-06-04 20:19:47	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:19:47	INFO	split::::	split(vis="uid___A002_Xc20718_X3af7.ms",outputvis="uid___A002_Xc20718_X3af7BB1.ms",keepmms=True,field="",spw="17",
+2020-06-04 20:19:47	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:19:47	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:19:47	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:19:47	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3af7.ms
+2020-06-04 20:19:47	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:19:47	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3af7BB1.ms
+2020-06-04 20:19:47	INFO	MSTransformManager::parseDataSelParams	spw selection is 17
+2020-06-04 20:19:47	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:19:47	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:19:47	INFO	MSTransformManager::initDataSelectionParams+	[17, 0, 63, 1]
+2020-06-04 20:19:47	INFO	MSTransformManager::open	Select data
+2020-06-04 20:19:47	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:19:52	INFO	MSTransformDataHandler::makeSelection	1430352 out of 48864144 rows are going to be considered due to the selection criteria.
+2020-06-04 20:20:22	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:20:22	INFO	split::::	
+2020-06-04 20:20:22	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:20:22	INFO	split::::+	##########################################
+2020-06-04 20:20:22	INFO	split::::	
+2020-06-04 20:20:22	INFO	split::::+	##########################################
+2020-06-04 20:20:22	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:20:22	INFO	split::::	split(vis="uid___A002_Xc20718_X3d29.ms",outputvis="uid___A002_Xc20718_X3d29BB1.ms",keepmms=True,field="",spw="5",
+2020-06-04 20:20:22	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:20:22	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:20:22	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:20:22	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3d29.ms
+2020-06-04 20:20:22	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:20:22	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3d29BB1.ms
+2020-06-04 20:20:22	INFO	MSTransformManager::parseDataSelParams	spw selection is 5
+2020-06-04 20:20:22	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:20:22	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:20:22	INFO	MSTransformManager::initDataSelectionParams+	[5, 0, 63, 1]
+2020-06-04 20:20:22	INFO	MSTransformManager::open	Select data
+2020-06-04 20:20:22	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:20:25	INFO	MSTransformDataHandler::makeSelection	1129653 out of 37762200 rows are going to be considered due to the selection criteria.
+2020-06-04 20:20:48	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:20:48	INFO	split::::	
+2020-06-04 20:20:48	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:20:48	INFO	split::::+	##########################################
+2020-06-04 20:20:48	INFO	concat::::	
+2020-06-04 20:20:48	INFO	concat::::+	##########################################
+2020-06-04 20:20:48	INFO	concat::::+	##### Begin Task: concat             #####
+2020-06-04 20:20:48	INFO	concat::::	concat(vis=['uid___A002_Xc20718_X3af7BB1.ms', 'uid___A002_Xc20718_X3d29BB1.ms'],concatvis="BB1.ms",freqtol="0.5MHz",dirtol="0.1arcsec",respectname=False,
+2020-06-04 20:20:48	INFO	concat::::+	        timesort=False,copypointing=True,visweightscale=[],forcesingleephemfield="")
+2020-06-04 20:20:48	INFO	concat::::	copying uid___A002_Xc20718_X3af7BB1.ms to BB1.ms
+2020-06-04 20:21:07	INFO	concat::::	concatenating uid___A002_Xc20718_X3d29BB1.ms into BB1.ms
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Appending /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/uid___A002_Xc20718_X3d29BB1.ms to /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/BB1.ms
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Added 0 rows and matched 7 from the state subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Added 3 rows to the source subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the data description subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the spectral window subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Removed 3 redundant rows from the source subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate 	Added 0 rows and matched 42 from the antenna subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate +	Added 0 rows to the feed subtable
+2020-06-04 20:21:07	INFO	MSConcat::concatenate +	Added 0 rows and matched 3 from the field subtable
+2020-06-04 20:21:07	INFO	MSConcat::copyObservation	Added 1 rows and matched 0 rows in the observation subtable.
+2020-06-04 20:22:11	INFO	MSConcat::concatenate 	Will offset scan numbers by 28 for observations with Obs ID 1 in order to make scan numbers unique.
+2020-06-04 20:22:38	INFO	concat::::	CASA Version 5.6.1-8  
+2020-06-04 20:22:38	INFO	concat::::	
+2020-06-04 20:22:38	INFO	concat::::	##### End Task: concat               #####
+2020-06-04 20:22:38	INFO	concat::::+	##########################################
+2020-06-04 20:22:38	INFO	split::::	
+2020-06-04 20:22:38	INFO	split::::+	##########################################
+2020-06-04 20:22:38	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:22:38	INFO	split::::	split(vis="uid___A002_Xc20718_X3af7.ms",outputvis="uid___A002_Xc20718_X3af7BB2.ms",keepmms=True,field="",spw="19",
+2020-06-04 20:22:38	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:22:38	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:22:38	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:22:38	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3af7.ms
+2020-06-04 20:22:38	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:22:38	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3af7BB2.ms
+2020-06-04 20:22:38	INFO	MSTransformManager::parseDataSelParams	spw selection is 19
+2020-06-04 20:22:38	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:22:38	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:22:38	INFO	MSTransformManager::initDataSelectionParams+	[19, 0, 63, 1]
+2020-06-04 20:22:38	INFO	MSTransformManager::open	Select data
+2020-06-04 20:22:38	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:22:43	INFO	MSTransformDataHandler::makeSelection	1430352 out of 48864144 rows are going to be considered due to the selection criteria.
+2020-06-04 20:23:11	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:23:11	INFO	split::::	
+2020-06-04 20:23:11	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:23:11	INFO	split::::+	##########################################
+2020-06-04 20:23:11	INFO	split::::	
+2020-06-04 20:23:11	INFO	split::::+	##########################################
+2020-06-04 20:23:11	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:23:11	INFO	split::::	split(vis="uid___A002_Xc20718_X3d29.ms",outputvis="uid___A002_Xc20718_X3d29BB2.ms",keepmms=True,field="",spw="7",
+2020-06-04 20:23:11	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:23:11	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:23:11	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:23:11	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3d29.ms
+2020-06-04 20:23:11	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:23:11	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3d29BB2.ms
+2020-06-04 20:23:11	INFO	MSTransformManager::parseDataSelParams	spw selection is 7
+2020-06-04 20:23:11	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:23:11	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:23:11	INFO	MSTransformManager::initDataSelectionParams+	[7, 0, 63, 1]
+2020-06-04 20:23:11	INFO	MSTransformManager::open	Select data
+2020-06-04 20:23:11	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:23:15	INFO	MSTransformDataHandler::makeSelection	1129653 out of 37762200 rows are going to be considered due to the selection criteria.
+2020-06-04 20:23:36	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:23:36	INFO	split::::	
+2020-06-04 20:23:36	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:23:36	INFO	split::::+	##########################################
+2020-06-04 20:23:36	INFO	concat::::	
+2020-06-04 20:23:36	INFO	concat::::+	##########################################
+2020-06-04 20:23:36	INFO	concat::::+	##### Begin Task: concat             #####
+2020-06-04 20:23:36	INFO	concat::::	concat(vis=['uid___A002_Xc20718_X3af7BB2.ms', 'uid___A002_Xc20718_X3d29BB2.ms'],concatvis="BB2.ms",freqtol="0.5MHz",dirtol="0.1arcsec",respectname=False,
+2020-06-04 20:23:36	INFO	concat::::+	        timesort=False,copypointing=True,visweightscale=[],forcesingleephemfield="")
+2020-06-04 20:23:36	INFO	concat::::	copying uid___A002_Xc20718_X3af7BB2.ms to BB2.ms
+2020-06-04 20:23:57	INFO	concat::::	concatenating uid___A002_Xc20718_X3d29BB2.ms into BB2.ms
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Appending /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/uid___A002_Xc20718_X3d29BB2.ms to /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/BB2.ms
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Added 0 rows and matched 7 from the state subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Added 3 rows to the source subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the data description subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the spectral window subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Removed 3 redundant rows from the source subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate 	Added 0 rows and matched 42 from the antenna subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate +	Added 0 rows to the feed subtable
+2020-06-04 20:23:57	INFO	MSConcat::concatenate +	Added 0 rows and matched 3 from the field subtable
+2020-06-04 20:23:57	INFO	MSConcat::copyObservation	Added 1 rows and matched 0 rows in the observation subtable.
+2020-06-04 20:24:59	INFO	MSConcat::concatenate 	Will offset scan numbers by 28 for observations with Obs ID 1 in order to make scan numbers unique.
+2020-06-04 20:25:27	INFO	concat::::	CASA Version 5.6.1-8  
+2020-06-04 20:25:27	INFO	concat::::	
+2020-06-04 20:25:27	INFO	concat::::	##### End Task: concat               #####
+2020-06-04 20:25:27	INFO	concat::::+	##########################################
+2020-06-04 20:25:27	INFO	split::::	
+2020-06-04 20:25:27	INFO	split::::+	##########################################
+2020-06-04 20:25:27	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:25:27	INFO	split::::	split(vis="uid___A002_Xc20718_X3af7.ms",outputvis="uid___A002_Xc20718_X3af7BB3.ms",keepmms=True,field="",spw="21",
+2020-06-04 20:25:27	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:25:27	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:25:27	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:25:27	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3af7.ms
+2020-06-04 20:25:27	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:25:27	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3af7BB3.ms
+2020-06-04 20:25:27	INFO	MSTransformManager::parseDataSelParams	spw selection is 21
+2020-06-04 20:25:27	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:25:27	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:25:27	INFO	MSTransformManager::initDataSelectionParams+	[21, 0, 63, 1]
+2020-06-04 20:25:27	INFO	MSTransformManager::open	Select data
+2020-06-04 20:25:27	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:25:32	INFO	MSTransformDataHandler::makeSelection	1430352 out of 48864144 rows are going to be considered due to the selection criteria.
+2020-06-04 20:26:00	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:26:00	INFO	split::::	
+2020-06-04 20:26:00	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:26:00	INFO	split::::+	##########################################
+2020-06-04 20:26:00	INFO	split::::	
+2020-06-04 20:26:00	INFO	split::::+	##########################################
+2020-06-04 20:26:00	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:26:00	INFO	split::::	split(vis="uid___A002_Xc20718_X3d29.ms",outputvis="uid___A002_Xc20718_X3d29BB3.ms",keepmms=True,field="",spw="9",
+2020-06-04 20:26:00	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:26:00	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:26:00	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:26:01	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3d29.ms
+2020-06-04 20:26:01	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:26:01	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3d29BB3.ms
+2020-06-04 20:26:01	INFO	MSTransformManager::parseDataSelParams	spw selection is 9
+2020-06-04 20:26:01	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:26:01	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:26:01	INFO	MSTransformManager::initDataSelectionParams+	[9, 0, 63, 1]
+2020-06-04 20:26:01	INFO	MSTransformManager::open	Select data
+2020-06-04 20:26:01	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:26:04	INFO	MSTransformDataHandler::makeSelection	1129653 out of 37762200 rows are going to be considered due to the selection criteria.
+2020-06-04 20:26:25	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:26:25	INFO	split::::	
+2020-06-04 20:26:25	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:26:25	INFO	split::::+	##########################################
+2020-06-04 20:26:25	INFO	concat::::	
+2020-06-04 20:26:25	INFO	concat::::+	##########################################
+2020-06-04 20:26:25	INFO	concat::::+	##### Begin Task: concat             #####
+2020-06-04 20:26:25	INFO	concat::::	concat(vis=['uid___A002_Xc20718_X3af7BB3.ms', 'uid___A002_Xc20718_X3d29BB3.ms'],concatvis="BB3.ms",freqtol="0.5MHz",dirtol="0.1arcsec",respectname=False,
+2020-06-04 20:26:25	INFO	concat::::+	        timesort=False,copypointing=True,visweightscale=[],forcesingleephemfield="")
+2020-06-04 20:26:25	INFO	concat::::	copying uid___A002_Xc20718_X3af7BB3.ms to BB3.ms
+2020-06-04 20:26:47	INFO	concat::::	concatenating uid___A002_Xc20718_X3d29BB3.ms into BB3.ms
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Appending /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/uid___A002_Xc20718_X3d29BB3.ms to /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/BB3.ms
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Added 0 rows and matched 7 from the state subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Added 3 rows to the source subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the data description subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the spectral window subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Removed 3 redundant rows from the source subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate 	Added 0 rows and matched 42 from the antenna subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate +	Added 0 rows to the feed subtable
+2020-06-04 20:26:47	INFO	MSConcat::concatenate +	Added 0 rows and matched 3 from the field subtable
+2020-06-04 20:26:47	INFO	MSConcat::copyObservation	Added 1 rows and matched 0 rows in the observation subtable.
+2020-06-04 20:27:46	INFO	MSConcat::concatenate 	Will offset scan numbers by 28 for observations with Obs ID 1 in order to make scan numbers unique.
+2020-06-04 20:28:16	INFO	concat::::	CASA Version 5.6.1-8  
+2020-06-04 20:28:16	INFO	concat::::	
+2020-06-04 20:28:16	INFO	concat::::	##### End Task: concat               #####
+2020-06-04 20:28:16	INFO	concat::::+	##########################################
+2020-06-04 20:28:17	INFO	split::::	
+2020-06-04 20:28:17	INFO	split::::+	##########################################
+2020-06-04 20:28:17	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:28:17	INFO	split::::	split(vis="uid___A002_Xc20718_X3af7.ms",outputvis="uid___A002_Xc20718_X3af7BB4.ms",keepmms=True,field="",spw="23",
+2020-06-04 20:28:17	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:28:17	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:28:17	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:28:17	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3af7.ms
+2020-06-04 20:28:17	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:28:17	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3af7BB4.ms
+2020-06-04 20:28:17	INFO	MSTransformManager::parseDataSelParams	spw selection is 23
+2020-06-04 20:28:17	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:28:17	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:28:17	INFO	MSTransformManager::initDataSelectionParams+	[23, 0, 63, 1]
+2020-06-04 20:28:17	INFO	MSTransformManager::open	Select data
+2020-06-04 20:28:17	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:28:21	INFO	MSTransformDataHandler::makeSelection	1430352 out of 48864144 rows are going to be considered due to the selection criteria.
+2020-06-04 20:28:48	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:28:48	INFO	split::::	
+2020-06-04 20:28:48	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:28:48	INFO	split::::+	##########################################
+2020-06-04 20:28:48	INFO	split::::	
+2020-06-04 20:28:48	INFO	split::::+	##########################################
+2020-06-04 20:28:48	INFO	split::::+	##### Begin Task: split              #####
+2020-06-04 20:28:48	INFO	split::::	split(vis="uid___A002_Xc20718_X3d29.ms",outputvis="uid___A002_Xc20718_X3d29BB4.ms",keepmms=True,field="",spw="11",
+2020-06-04 20:28:48	INFO	split::::+	        scan="",antenna="",correlation="",timerange="",intent="",
+2020-06-04 20:28:48	INFO	split::::+	        array="",uvrange="",observation="",feed="",datacolumn="DATA",
+2020-06-04 20:28:48	INFO	split::::+	        keepflags=True,width=1,timebin="0s",combine="")
+2020-06-04 20:28:48	INFO	MSTransformManager::parseMsSpecParams	Input file name is uid___A002_Xc20718_X3d29.ms
+2020-06-04 20:28:48	INFO	MSTransformManager::parseMsSpecParams	Data column is DATA
+2020-06-04 20:28:48	INFO	MSTransformManager::parseMsSpecParams	Output file name is uid___A002_Xc20718_X3d29BB4.ms
+2020-06-04 20:28:48	INFO	MSTransformManager::parseDataSelParams	spw selection is 11
+2020-06-04 20:28:48	INFO	MSTransformManager::colCheckInfo	Adding DATA column to output MS from input DATA column
+2020-06-04 20:28:48	INFO	MSTransformManager::initDataSelectionParams	Selected SPWs Ids are Axis Lengths: [1, 4]  (NB: Matrix in Row/Column order)
+2020-06-04 20:28:48	INFO	MSTransformManager::initDataSelectionParams+	[11, 0, 63, 1]
+2020-06-04 20:28:48	INFO	MSTransformManager::open	Select data
+2020-06-04 20:28:48	INFO	MSTransformManager::createOutputMSStructure	Create output MS structure
+2020-06-04 20:28:52	INFO	MSTransformDataHandler::makeSelection	1129653 out of 37762200 rows are going to be considered due to the selection criteria.
+2020-06-04 20:29:13	INFO	split::::	CASA Version 5.6.1-8  
+2020-06-04 20:29:13	INFO	split::::	
+2020-06-04 20:29:13	INFO	split::::	##### End Task: split                #####
+2020-06-04 20:29:13	INFO	split::::+	##########################################
+2020-06-04 20:29:13	INFO	concat::::	
+2020-06-04 20:29:13	INFO	concat::::+	##########################################
+2020-06-04 20:29:13	INFO	concat::::+	##### Begin Task: concat             #####
+2020-06-04 20:29:13	INFO	concat::::	concat(vis=['uid___A002_Xc20718_X3af7BB4.ms', 'uid___A002_Xc20718_X3d29BB4.ms'],concatvis="BB4.ms",freqtol="0.5MHz",dirtol="0.1arcsec",respectname=False,
+2020-06-04 20:29:13	INFO	concat::::+	        timesort=False,copypointing=True,visweightscale=[],forcesingleephemfield="")
+2020-06-04 20:29:13	INFO	concat::::	copying uid___A002_Xc20718_X3af7BB4.ms to BB4.ms
+2020-06-04 20:29:37	INFO	concat::::	concatenating uid___A002_Xc20718_X3d29BB4.ms into BB4.ms
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Appending /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/uid___A002_Xc20718_X3d29BB4.ms to /mnt/eoc/data/skameno/VLBIPOL/2016.1.00415.S/BB4.ms
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Added 0 rows and matched 7 from the state subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Added 3 rows to the source subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the data description subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Added 0 rows and matched 1 from the spectral window subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Removed 3 redundant rows from the source subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate 	Added 0 rows and matched 42 from the antenna subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate +	Added 0 rows to the feed subtable
+2020-06-04 20:29:37	INFO	MSConcat::concatenate +	Added 0 rows and matched 3 from the field subtable
+2020-06-04 20:29:37	INFO	MSConcat::copyObservation	Added 1 rows and matched 0 rows in the observation subtable.
+2020-06-04 20:30:44	INFO	MSConcat::concatenate 	Will offset scan numbers by 28 for observations with Obs ID 1 in order to make scan numbers unique.
+2020-06-04 20:31:13	INFO	concat::::	CASA Version 5.6.1-8  
+2020-06-04 20:31:13	INFO	concat::::	
+2020-06-04 20:31:13	INFO	concat::::	##### End Task: concat               #####
+2020-06-04 20:31:13	INFO	concat::::+	##########################################
+2020-06-04 20:31:13	INFO	listobs::::	
+2020-06-04 20:31:13	INFO	listobs::::+	##########################################
+2020-06-04 20:31:13	INFO	listobs::::+	##### Begin Task: listobs            #####
+2020-06-04 20:31:13	INFO	listobs::::	listobs(vis="BB1.ms",selectdata=True,spw="",field="",antenna="",
+2020-06-04 20:31:13	INFO	listobs::::+	        uvrange="",timerange="",correlation="",scan="",intent="",
+2020-06-04 20:31:13	INFO	listobs::::+	        feed="",array="",observation="",verbose=True,listfile="BB1.listobs",
+2020-06-04 20:31:13	INFO	listobs::::+	        listunfl=False,cachesize=50,overwrite=False)
+2020-06-04 20:31:13	INFO	listobs::ms::summary	Writing output to file: BB1.listobs
+2020-06-04 20:31:13	INFO	listobs::MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...
+2020-06-04 20:31:13	INFO	listobs::::	##### End Task: listobs              #####
+2020-06-04 20:31:13	INFO	listobs::::+	##########################################
+2020-06-04 20:31:13	INFO	listobs::::	
+2020-06-04 20:31:13	INFO	listobs::::+	##########################################
+2020-06-04 20:31:13	INFO	listobs::::+	##### Begin Task: listobs            #####
+2020-06-04 20:31:13	INFO	listobs::::	listobs(vis="BB2.ms",selectdata=True,spw="",field="",antenna="",
+2020-06-04 20:31:13	INFO	listobs::::+	        uvrange="",timerange="",correlation="",scan="",intent="",
+2020-06-04 20:31:13	INFO	listobs::::+	        feed="",array="",observation="",verbose=True,listfile="BB2.listobs",
+2020-06-04 20:31:13	INFO	listobs::::+	        listunfl=False,cachesize=50,overwrite=False)
+2020-06-04 20:31:13	INFO	listobs::ms::summary	Writing output to file: BB2.listobs
+2020-06-04 20:31:13	INFO	listobs::MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...
+2020-06-04 20:31:13	INFO	listobs::::	##### End Task: listobs              #####
+2020-06-04 20:31:13	INFO	listobs::::+	##########################################
+2020-06-04 20:31:13	INFO	listobs::::	
+2020-06-04 20:31:13	INFO	listobs::::+	##########################################
+2020-06-04 20:31:13	INFO	listobs::::+	##### Begin Task: listobs            #####
+2020-06-04 20:31:13	INFO	listobs::::	listobs(vis="BB3.ms",selectdata=True,spw="",field="",antenna="",
+2020-06-04 20:31:13	INFO	listobs::::+	        uvrange="",timerange="",correlation="",scan="",intent="",
+2020-06-04 20:31:13	INFO	listobs::::+	        feed="",array="",observation="",verbose=True,listfile="BB3.listobs",
+2020-06-04 20:31:13	INFO	listobs::::+	        listunfl=False,cachesize=50,overwrite=False)
+2020-06-04 20:31:14	INFO	listobs::ms::summary	Writing output to file: BB3.listobs
+2020-06-04 20:31:14	INFO	listobs::MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...
+2020-06-04 20:31:14	INFO	listobs::::	##### End Task: listobs              #####
+2020-06-04 20:31:14	INFO	listobs::::+	##########################################
+2020-06-04 20:31:14	INFO	listobs::::	
+2020-06-04 20:31:14	INFO	listobs::::+	##########################################
+2020-06-04 20:31:14	INFO	listobs::::+	##### Begin Task: listobs            #####
+2020-06-04 20:31:14	INFO	listobs::::	listobs(vis="BB4.ms",selectdata=True,spw="",field="",antenna="",
+2020-06-04 20:31:14	INFO	listobs::::+	        uvrange="",timerange="",correlation="",scan="",intent="",
+2020-06-04 20:31:14	INFO	listobs::::+	        feed="",array="",observation="",verbose=True,listfile="BB4.listobs",
+2020-06-04 20:31:14	INFO	listobs::::+	        listunfl=False,cachesize=50,overwrite=False)
+2020-06-04 20:31:14	INFO	listobs::ms::summary	Writing output to file: BB4.listobs
+2020-06-04 20:31:14	INFO	listobs::MSMetaData::_computeScanAndSubScanProperties 	Computing scan and subscan properties...
+2020-06-04 20:31:14	INFO	listobs::::	##### End Task: listobs              #####
+2020-06-04 20:31:14	INFO	listobs::::+	##########################################

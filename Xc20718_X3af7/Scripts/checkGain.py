@@ -1,0 +1,15 @@
+SCR_DIR = '/users/skameno/ALMA_SV/'
+R_DIR = '/usr/bin/'
+wd = './'
+polName = ['XX','XY','YX','YY']
+PLOTFMT = 'pdf'
+antFlag = ['DV22']
+scanList = [3,7,24,28,42,49]
+prefix = 'BB1'
+spw = 0
+execfile(SCR_DIR + 'checkGain.py')
+antFile = prefix + '.Ant.npy'
+timeFile = prefix + '-SPW' + `spw` + '.TS.npy'
+GainFile = prefix + '-SPW' + `spw` + '.GA.npy'
+PolList = ['Pol X', 'Pol Y']
+execfile(SCR_DIR + 'plotGain.py')
