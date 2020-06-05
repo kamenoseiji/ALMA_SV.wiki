@@ -33,7 +33,7 @@ then, run with a command:
 
 # Outputs
 - PDF file for cross correlation plot (e.g. [BB1-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA61QUXY.pdf) )
-- PDF file for XY cross-polarization products vs. Qcos2ψ - Usin2ψ plot (e.g. [XY_BB1-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA61-SPW0.pdf) )
+- PDF file for XY cross-polarization products vs. U cos2ψ - Q sin2ψ plot (e.g. [XY_BB1-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA61-SPW0.pdf) )
 - PDF file for D-term spectra (e.g. [D_BB1-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB1-REFDA61-Dspec.pdf) )
 - PDF file for full-Stokes spectra (e.g. [SP_BB1-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA61-J1256-0547-SPW0.pdf) )
 - npy
