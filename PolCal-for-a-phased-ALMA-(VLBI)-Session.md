@@ -254,7 +254,7 @@ Looking the antenna-gain phase, we can identify that antenna-based phase of pola
 
 [GA_uid___A002_Xbec3cb_X1f4e-SPW17.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW17.GA.npy.pdf)
 [GA_uid___A002_Xbec3cb_X1f4e-SPW19.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW19.GA.npy.pdf)
-[GA_uid___A002_Xbec3cb_X1f4e-SPW21.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW21.GA.npy.pdf
+[GA_uid___A002_Xbec3cb_X1f4e-SPW21.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW21.GA.npy.pdf)
 [GA_uid___A002_Xbec3cb_X1f4e-SPW23.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/GA_uid___A002_Xbec3cb_X1f4e-SPW23.GA.npy.pdf)
 
 ## 4. checkBP
