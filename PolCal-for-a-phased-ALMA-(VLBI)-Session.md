@@ -75,6 +75,7 @@ DV03 is the virtual antenna where phase-up signal is assigned. Thus, we have to 
 ## 1. browsetable
 
 Just after importasdm is done, we have to modify the source names using browsetable. 
+![browsetable1](VLBI/browsetable1.png)
 
 ## 2. checkPolCalScans
 The results of checkPolCalScans will like this, however, that are unrealistic for J0132-1654 because this source was not included in Grid Monitoring in 2016 and extrapolation from later observation caused very high polarized flux. Thus, just omit J0132-1654 scans and see J0006-0623 scans. As described earlier, only 'CALIBRATE_APPPHASE' scans are usable. Thus, omit Scans 3, 4, and 163. Also skip first two scans in each 'CALIBRATE_APPPHASE' scan blocks. Thus, the best scan for bandpass will be Scan 68.
