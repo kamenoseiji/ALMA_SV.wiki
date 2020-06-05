@@ -2,7 +2,7 @@
 Produce antenna-based complex bandpass table.
 
 # Usage
-Prepare a running script (e.g. checkBPexec.py). For a polarization MS, set BPscan obtained by [checkPolCalScans.py]().
+Prepare a running script (e.g. checkBPexec.py). For a polarization MS, set BPscan obtained by [checkPolCalScans.py](https://github.com/kamenoseiji/ALMA_SV/wiki/checkPolCalScans.py).
 
     SCR_DIR = '/users/skameno/ALMA_SV/'  # Path to the directory where you deployed git clone
     wd = './'
