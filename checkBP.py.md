@@ -22,5 +22,5 @@ then, run with a command:
     casa -c checkBPexec.py
 
 # Outputs
-- PDF file e.g. [BP_BB1_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB1_REFDA61_Scan49.pdf) 
+- PDF file (e.g. [BP_BB1_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB1_REFDA61_Scan49.pdf) )
 - npy (bandpass table)
