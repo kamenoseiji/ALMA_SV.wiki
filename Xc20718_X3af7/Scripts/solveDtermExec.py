@@ -3,12 +3,12 @@ BBList = ['BB1','BB2','BB3','BB4']
 SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
 R_DIR = '/usr/bin/'
 wd = './'
-antFlag = ['DA65', 'DV22']
+antFlag = ['DA61','DA65', 'DV22']
 spwList = [0]
 bunchNum = 1
 scanList = [3,7,24,28,42,49]
 BPscan = 49
-refantName = 'DA61'
+refantName = 'DA41'
 for BB in BBList:
     prefix = BB
     BPprefix = BB

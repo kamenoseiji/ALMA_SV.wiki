@@ -99,6 +99,7 @@ The script shows messages BPquality that is proportional to the XY cross-polariz
     Use J1256-0547 [Scan49 EL=72.7 deg] 2017/07/13/21:50:36 as Gain Equalizer
 
 Then, we get Scan 49 is the best scan for bandpass calibration. The script also generates Tsys and Trx table. The log file records Trx values for all atmCal scans. Looking the log file, we get to know that DV22 should be flagged out because of unbalanced Trx between X- and Y-polarizations.
+DA61 and DA65 shows unrealistic (negative) Trx in some scans. We flag out them, too.
 
 [BB1-RB_03-Tsys.log](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/BB1-RB_03-Tsys.log)
 
@@ -136,9 +137,10 @@ The running script [checkBPexec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/
     wd = './'
     DELAYCAL = False
     BPPLOT   = True
-    antFlag = ['DA65', 'DV22']
+    antFlag = ['DA61', 'DA65','DV22']
     PLOTFMT  = 'pdf'
     polName = ['XX', 'XY', 'YX', 'YY']
+    #---- DelayCal Scan
     spwList  = [0]
     BPscan = 49
     prefix = 'BB1'; execfile(SCR_DIR + 'checkBP.py')
@@ -146,13 +148,12 @@ The running script [checkBPexec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/
     prefix = 'BB3'; execfile(SCR_DIR + 'checkBP.py')
     prefix = 'BB4'; execfile(SCR_DIR + 'checkBP.py')
 
-
 Then, check PDF files to see antenna-based bandpass table.
 
-[BP_BB1_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB1_REFDA61_Scan49.pdf)
-[BP_BB2_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB2_REFDA61_Scan49.pdf)
-[BP_BB3_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB3_REFDA61_Scan49.pdf)
-[BP_BB4_REFDA61_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB4_REFDA61_Scan49.pdf)
+[BP_BB1_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB1_REFDA41_Scan49.pdf)
+[BP_BB2_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB2_REFDA41_Scan49.pdf)
+[BP_BB3_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB3_REFDA41_Scan49.pdf)
+[BP_BB4_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB4_REFDA41_Scan49.pdf)
 
 ## 5. solveDterm
 This process solves for antenna-based D-term spectra, XY phase, and Stokes parameters of calibrators.
@@ -163,12 +164,12 @@ The running script [solveDtermExec.py](https://github.com/kamenoseiji/ALMA_SV/wi
     SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
     R_DIR = '/usr/bin/'
     wd = './'
-    antFlag = ['DA65', 'DV22']
+    antFlag = ['DA61','DA65', 'DV22']
     spwList = [0]
     bunchNum = 1
     scanList = [3,7,24,28,42,49]
     BPscan = 49
-    refantName = 'DA61'
+    refantName = 'DA41'
     for BB in BBList:
         prefix = BB
         BPprefix = BB
@@ -179,27 +180,27 @@ The running script [solveDtermExec.py](https://github.com/kamenoseiji/ALMA_SV/wi
 The process generates PDF files of D-term solutions, cross-correlation plots, XY-response plots, and Stokes spectra. 
 
 ### D-term 
-[D_BB1-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB1-REFDA61-Dspec.pdf)
-[D_BB2-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB2-REFDA61-Dspec.pdf)
-[D_BB3-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB3-REFDA61-Dspec.pdf)
-[D_BB4-REFDA61-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB4-REFDA61-Dspec.pdf)
+[D_BB1-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB1-REFDA41-Dspec.pdf)
+[D_BB2-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB2-REFDA41-Dspec.pdf)
+[D_BB3-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB3-REFDA41-Dspec.pdf)
+[D_BB4-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB4-REFDA41-Dspec.pdf)
 
 ### cross correlation as a function of parallactic angle 
-[BB1-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA61QUXY.pdf)
-[BB2-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB2-SPW0-DA61QUXY.pdf)
-[BB3-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB3-SPW0-DA61QUXY.pdf)
-[BB4-SPW0-DA61QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB4-SPW0-DA61QUXY.pdf)
+[BB1-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA41QUXY.pdf)
+[BB2-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB2-SPW0-DA41QUXY.pdf)
+[BB3-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB3-SPW0-DA41QUXY.pdf)
+[BB4-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB4-SPW0-DA41QUXY.pdf)
 
 ### XY responses 
-[XY_BB1-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA61-SPW0.pdf)
-[XY_BB2-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB2-REFDA61-SPW0.pdf)
-[XY_BB3-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB3-REFDA61-SPW0.pdf)
-[XY_BB4-REFDA61-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB4-REFDA61-SPW0.pdf)
+[XY_BB1-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA41-SPW0.pdf)
+[XY_BB2-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB2-REFDA41-SPW0.pdf)
+[XY_BB3-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB3-REFDA41-SPW0.pdf)
+[XY_BB4-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB4-REFDA41-SPW0.pdf)
 
 ### Stokes spectra
-[SP_BB1-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA61-J1256-0547-SPW0.pdf)
-[SP_BB2-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB2-REFDA61-J1256-0547-SPW0.pdf)
-[SP_BB3-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB3-REFDA61-J1256-0547-SPW0.pdf)
-[SP_BB4-REFDA61-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB4-REFDA61-J1256-0547-SPW0.pdf)
+[SP_BB1-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA41-J1256-0547-SPW0.pdf)
+[SP_BB2-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB2-REFDA41-J1256-0547-SPW0.pdf)
+[SP_BB3-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB3-REFDA41-J1256-0547-SPW0.pdf)
+[SP_BB4-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB4-REFDA41-J1256-0547-SPW0.pdf)
 
 Stokes parameters are also stored in a dictionary file [Stokes.SPW0.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/Stokes.SPW0.dic).
