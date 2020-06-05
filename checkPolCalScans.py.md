@@ -43,3 +43,4 @@ List of scans with azimuth, elevation, parallactic angle (PA), PA range, XY cros
     Use J2253+1608 [Scan24 EL=30.2 deg] 2016/08/19/08:37:46 as Bandpass Calibrator
     Use J2357-5311 [Scan72 EL=44.8 deg] 2016/08/19/09:36:10 as Gain Equalizer
 
+In this case, scan 24 is the best scan (with highest BPquality) for bandpass calibration.
