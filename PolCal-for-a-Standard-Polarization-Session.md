@@ -1,4 +1,4 @@
-This page describes polarimetry procedure for a standard ALMA polarization session that consists of two or three ExecBlocks. For polarimetry of VLBI (phased-ALMA) session, visit another page.
+This page describes polarimetry procedure for a standard ALMA polarization session that consists of two or three ExecBlocks. For polarimetry of VLBI (phased-ALMA) session, visit [another page](https://github.com/kamenoseiji/ALMA_SV/wiki/PolCal-for-a-phased-ALMA-(VLBI)-Session).
 
 # Preparation
 * Follow the Initial Setup section in the [Usage of scripts in ALMA_SV](https://github.com/kamenoseiji/ALMA_SV/wiki/Usage-of-scripts-in-ALMA_SV) page.
