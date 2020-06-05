@@ -2,7 +2,7 @@ SCR_DIR = '/users/skameno/ALMA_SV/'
 wd = './'
 DELAYCAL = False
 BPPLOT   = True
-antFlag = ['DV22']
+antFlag = ['DA65', 'DV22']
 PLOTFMT  = 'pdf'
 polName = ['XX', 'XY', 'YX', 'YY']
 #---- DelayCal Scan

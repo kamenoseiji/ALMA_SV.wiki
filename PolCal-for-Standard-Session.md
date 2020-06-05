@@ -125,6 +125,8 @@ The scanList parameter describes polarization calibration scans to check. The sc
 
 [GA_BB1-SPW0.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/GA_BB1-SPW0.GA.npy.pdf)
 
+In the plot, we can identify unexpected amplitude degladation in DA65. Thus, we flag out this antenna for later processes.
+
 ## 4. checkBP
 This process generates antenna-based bandpass table. The script automatically select the best reference antenna that locates near the array center. While X-polarization phase of the reference antenna is fixed to 0, that of Y-polarization is given by XY cross correlation. However, the Y-polarization phase involves 180º ambiguity. This will be resolved in the next step.
 
@@ -134,7 +136,7 @@ The running script [checkBPexec.py](https://github.com/kamenoseiji/ALMA_SV/wiki/
     wd = './'
     DELAYCAL = False
     BPPLOT   = True
-    antFlag = ['DV22']
+    antFlag = ['DA65', 'DV22']
     PLOTFMT  = 'pdf'
     polName = ['XX', 'XY', 'YX', 'YY']
     #---- DelayCal Scan
@@ -162,7 +164,7 @@ The running script [solveDtermExec.py](https://github.com/kamenoseiji/ALMA_SV/wi
     SCR_DIR = '/users/skameno/ALMA_SV/'  # Script Directory
     R_DIR = '/usr/bin/'
     wd = './'
-    antFlag = ['DV22']
+    antFlag = ['DA65', 'DV22']
     spwList = [0]
     bunchNum = 1
     scanList = [3,7,24,28,42,49]
