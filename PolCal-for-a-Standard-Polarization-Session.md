@@ -157,6 +157,8 @@ Then, check PDF files to see antenna-based bandpass table.
 [BP_BB3_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB3_REFDA41_Scan49.pdf)
 [BP_BB4_REFDA41_Scan49.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BP_BB4_REFDA41_Scan49.pdf)
 
+![Antenna-based bandpass table](BP_BB1_REFDA41_Scan49.png)
+
 ## 5. solveDterm
 This process solves for antenna-based D-term spectra, XY phase, and Stokes parameters of calibrators.
 
@@ -187,23 +189,32 @@ The process generates PDF files of D-term solutions, cross-correlation plots, XY
 [D_BB3-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB3-REFDA41-Dspec.pdf)
 [D_BB4-REFDA41-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/D_BB4-REFDA41-Dspec.pdf)
 
+![Antenna-based D-term spectra](D_BB1-REFDA41-Dspec.png)
+
+
 ### cross correlation as a function of parallactic angle 
 [BB1-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB1-SPW0-DA41QUXY.pdf)
 [BB2-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB2-SPW0-DA41QUXY.pdf)
 [BB3-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB3-SPW0-DA41QUXY.pdf)
 [BB4-SPW0-DA41QUXY.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/BB4-SPW0-DA41QUXY.pdf)
 
-### XY responses 
+![Cross correlation plot](BB1-SPW0-DA41QUXY.png)
+
+### XY responses as a function of U cos2ψ - Q sin2ψ
 [XY_BB1-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB1-REFDA41-SPW0.pdf)
 [XY_BB2-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB2-REFDA41-SPW0.pdf)
 [XY_BB3-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB3-REFDA41-SPW0.pdf)
 [XY_BB4-REFDA41-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/XY_BB4-REFDA41-SPW0.pdf)
+
+![XY response](XY_BB1-REFDA41-SPW0.png)
 
 ### Stokes spectra
 [SP_BB1-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB1-REFDA41-J1256-0547-SPW0.pdf)
 [SP_BB2-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB2-REFDA41-J1256-0547-SPW0.pdf)
 [SP_BB3-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB3-REFDA41-J1256-0547-SPW0.pdf)
 [SP_BB4-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB4-REFDA41-J1256-0547-SPW0.pdf)
+
+![Stokes spectra](SP_BB1-REFDA41-J1256-0547-SPW0.png)
 
 Stokes parameters are also stored in a dictionary file [Stokes.SPW0.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/Stokes.SPW0.dic).
 
