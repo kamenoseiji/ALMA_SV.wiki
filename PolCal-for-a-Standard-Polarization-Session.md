@@ -204,3 +204,18 @@ The process generates PDF files of D-term solutions, cross-correlation plots, XY
 [SP_BB4-REFDA41-J1256-0547-SPW0.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/SP_BB4-REFDA41-J1256-0547-SPW0.pdf)
 
 Stokes parameters are also stored in a dictionary file [Stokes.SPW0.dic](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/LOG/Stokes.SPW0.dic).
+
+## 6. plotXYC
+This step is not mandatory but is to check XY-phase correction. Prepare a running script [plotXYC.py](Xc20718_X3af7/Scripts/plotXYC.py) as below:
+
+    SCR_DIR = '/users/skameno/ALMA_SV/'
+    wd = './'
+    timeFile = 'BB1-SPW0-DA41.TS.npy'
+    xycFile  = 'BB1-SPW0-DA41.XYC.npy'
+    xyvFile  = 'BB1-SPW0-DA41.XYV.npy'
+    xypFile  = 'BB1-SPW0-DA41.XYPH.npy'
+    azelFile = 'BB1-SPW0-DA41.Azel.npy'
+    execfile(SCR_DIR + 'plotXYC.py')
+
+and run by a command : 'casa -c plotXYC.py'. Then, a PDF file [XYP_BB1-SPW0-DA41.XYC.npy.pdf](Xc20718_X3af7/PDF/XYP_BB1-SPW0-DA41.XYC.npy.pdf) is generated.
+
