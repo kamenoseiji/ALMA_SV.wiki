@@ -218,4 +218,5 @@ This step is not mandatory but is to check XY-phase correction. Prepare a runnin
     execfile(SCR_DIR + 'plotXYC.py')
 
 and run by a command : 'casa -c plotXYC.py'. Then, a PDF file [XYP_BB1-SPW0-DA41.XYC.npy.pdf](Xc20718_X3af7/PDF/XYP_BB1-SPW0-DA41.XYC.npy.pdf) is generated.
+![XY phase plot](XYP_BB1-SPW0-DA41.XYC.npy.png)
 
