@@ -126,6 +126,8 @@ The scanList parameter describes polarization calibration scans to check. The sc
 
 [GA_BB1-SPW0.GA.npy.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/Xc20718_X3af7/PDF/GA_BB1-SPW0.GA.npy.pdf)
 
+![Antenna-based gain plot](GA_BB1-SPW0.GA.png)
+
 In the plot, we can identify unexpected amplitude degladation in DA65. Thus, we flag out this antenna for later processes.
 
 ## 4. checkBP
