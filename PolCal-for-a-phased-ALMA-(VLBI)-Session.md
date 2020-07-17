@@ -13,7 +13,7 @@ Differences from standard ALMA polarization sessions are:
 * Put ASDMs on a working directory with an enough disk space.
 
 # Step-by-step procedure
-Here is a unified script for polarization data reduction, i.e., checkPolCalScans.py, checkGain.py, checkBPexec.py, and solveDtermExec.py are packed into [AMAPOLA.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/AMAPOLA.py). You can execute all procedures in a single command, or separate into steps by commenting out.
+Here are step-by-step scripts for polarization data reduction consisting of [ASDM.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/AMSDM.py), [checkPolCalScans.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/checkPolCalScans.py), [checkGain.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/checkGain.py), [checkBP.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/checkBP.py), and [solveDterm.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/solveDterm.py).
 
 We use a public-open science ALMA archive. The project code is 2016.1.01290.V and here we use a single ExecBlock uid___A002_Xbec3cb_X1f4e. See [uid___A002_Xbec3cb_X1f4e.listobs](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/LOG/uid___A002_Xbec3cb_X1f4e.listobs) for detail of the ExecBlock. This is a band-6 project. The target source is NGC_1052 (J0241-0815) and calibrators are QSO B0003-066 (J0006-0623) and J0132-1654.
 SPWs of 17, 19, 21, 23 are for full-polarization and 9, 11, 13, 15 are for atmCal.
