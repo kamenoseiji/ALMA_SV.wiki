@@ -303,7 +303,11 @@ Execute [solveDterm.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/solveDt
     os.system('mv *.dic LOG')
     os.system('mv *.listobs LOG')
 
-It also generates cross-correlation plots, XY-response plots, and Stokes spectra. 
+It also generates cross-correlation plots, XY-response plots, and Stokes spectra.
+In the case you meet a memory space problem, you can reduce the spectral resolution by setting the bunchNum parameter like this.
+
+    bunchNum = 4.   # spectral channel binning by 4 channels
+
 
 ### D-term 
 [D_uid___A002_Xbec3cb_X1f4e-REFDA59-Dspec.pdf](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/PDF/D_uid___A002_Xbec3cb_X1f4e-REFDA59-Dspec.pdf)
