@@ -306,7 +306,7 @@ Execute [solveDterm.py](https://github.com/kamenoseiji/ALMA_SV/wiki/VLBI/solveDt
 It also generates cross-correlation plots, XY-response plots, and Stokes spectra.
 In the case you meet a memory space problem, you can reduce the spectral resolution by setting the bunchNum parameter like this.
 
-    bunchNum = 4.   # spectral channel binning by 4 channels
+    bunchNum = 4   # spectral channel binning by 4 channels
 
 
 ### D-term 
