@@ -36,4 +36,14 @@ Rscript polCalQury.R -s[startTime] -d[duration] -b[band] -t[thresh] -#[frequency
     QC_0: LST (rad) when Q cos 2ψ + U sin 2ψ takes the minimum
 
 
+# Algorithm for calibrator selection
 
+1. List candidate calibrators, with properties of name, RADEC, IQUV at given frequency and date.
+2. Filter by maxEL < 86º and minEL > 20º
+3. Filter by P > threshold
+4. Filter by m = P/I > 0.03
+5. For each source, calculate mininum and maximum of UCmQS = U cos2ψ − Q sin2ψ within the given duration. Let H and L for the maximum and minimum, respectively.
+6. Select the primary calibrator that has the highest score given by H − L.
+7. If HL > 0 (i.e. H and L share the same sign), the second calibrator is required to obtain intercept. The second calibrator has the lowest HL < 0.
+8. If QCpUS = Q cos2ψ + U sin2ψ = 0 won't happen in both calibrators, the 3rd calibrator is required by minimum max(QCpUS) × min(QCpUS) < 0.
+9. Output: the primary and the second calibrator
