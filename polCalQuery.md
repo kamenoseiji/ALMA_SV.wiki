@@ -18,7 +18,7 @@ Rscript polCalQury.R -s[startTime] -d[duration] -b[band] -t[thresh] -#[frequency
     Rscript polCalQuery.R -s2021-05-10T23:24:50 -d7200 -b3 -#100.0
 
 # Outputs
-- CalQU.data : records candidate polarization calibrators.
+- CalQU.data : records candidate polarization calibrators, for example:
 
     |Src |I  |P  |EVPA |UC_L |UC_H |UC_0 |QC_0|
     |:-- |--:|--:|  --:|  --:|  --:|  --:| --:|
